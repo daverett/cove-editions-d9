@@ -40,6 +40,7 @@ full_width_content_types:
   pedagogies_journal_page: 0
   place: 0
   webform: 0
+  landing_page: landing_page
 block_design_regions:
   sidebar_first: sidebar_first
   sidebar_second: sidebar_second

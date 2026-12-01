@@ -1,0 +1,27 @@
+uuid: 5892fc71-39c3-4553-bbac-5dea877e5b0a
+langcode: en
+status: true
+dependencies:
+  module:
+    - options
+    - paragraphs
+id: paragraph.field_height
+field_name: field_height
+entity_type: paragraph
+type: list_string
+settings:
+  allowed_values:
+    -
+      value: full
+      label: 'Full screen'
+    -
+      value: auto
+      label: Auto
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

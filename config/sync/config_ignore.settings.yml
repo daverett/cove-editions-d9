@@ -3,3 +3,4 @@ _core:
 mode: simple
 ignored_config_entities:
   - smtp.settings
+  - 'system.site:page.front'

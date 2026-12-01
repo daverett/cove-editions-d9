@@ -1,0 +1,21 @@
+uuid: 7bab54bf-1e88-48bf-a24d-8f85e6ad318e
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_style
+    - paragraphs.paragraphs_type.grid
+  module:
+    - options
+id: paragraph.grid.field_style
+field_name: field_style
+entity_type: paragraph
+bundle: grid
+label: Style
+description: ''
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string

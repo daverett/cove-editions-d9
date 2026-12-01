@@ -1,0 +1,22 @@
+uuid: acbf513e-844c-4e70-abae-45021fe3fd7e
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_text
+    - paragraphs.paragraphs_type.accordion_item
+  module:
+    - text
+id: paragraph.accordion_item.field_text
+field_name: field_text
+entity_type: paragraph
+bundle: accordion_item
+label: Answer
+description: ''
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats: {  }
+field_type: text_long

@@ -1,0 +1,21 @@
+uuid: f733221c-3e53-48d1-a3cc-60dabd2281ad
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_alignment
+    - paragraphs.paragraphs_type.text
+  module:
+    - options
+id: paragraph.text.field_alignment
+field_name: field_alignment
+entity_type: paragraph
+bundle: text
+label: Alignment
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string

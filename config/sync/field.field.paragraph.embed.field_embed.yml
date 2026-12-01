@@ -1,0 +1,21 @@
+uuid: aa62f716-2fe2-485f-81bc-64c25c7b31a1
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_embed
+    - paragraphs.paragraphs_type.embed
+  module:
+    - options
+id: paragraph.embed.field_embed
+field_name: field_embed
+entity_type: paragraph
+bundle: embed
+label: Block
+description: ''
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string
