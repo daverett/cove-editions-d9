@@ -8,7 +8,7 @@
 }
 
 /* Margins collapse on full width pages: add back the gap before the footer. */
-.field--name-field-components > .field__item:last-child > .cove-component:not(.cove-bg--white, .cove-bg--light, .cove-bg--teal) {
+.field--name-field-components > .field__item:last-child > .cove-component:not(.cove-bg--white, .cove-bg--light, .cove-bg--teal, .cove-hero) {
   padding-bottom: 20px;
 }
 
@@ -32,4 +32,61 @@
 .cove-bg--teal a {
   color: inherit;
   text-decoration: underline;
+}
+
+.cove-hero {
+  display: flex;
+  align-items: center;
+  padding: 80px 0;
+  background-position: 50% 0;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+.cove-hero--full {
+  min-height: 100vh;
+  padding: 0;
+}
+
+.cove-hero--parallax {
+  background-attachment: fixed;
+}
+
+.cove-hero__box {
+  flex: 1;
+  min-width: 0;
+  margin: 0 5% 0 6%;
+  padding: 40px;
+  background-color: rgba(102, 137, 161, 0.816);
+  color: #fff;
+  text-align: center;
+  /* Plays on page load, not when the box scrolls into view. */
+  animation: cove-fade-in 1s both;
+}
+
+.cove-hero__title {
+  margin: 0 0 10px;
+  color: #fff;
+  font-size: 36px;
+}
+
+.cove-hero__box p {
+  color: #fff;
+  font-size: 20px;
+  line-height: 32px;
+}
+
+@keyframes cove-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cove-hero__box {
+    animation: none;
+  }
 }

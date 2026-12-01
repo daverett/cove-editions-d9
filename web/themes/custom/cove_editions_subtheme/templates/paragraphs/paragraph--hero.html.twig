@@ -1,0 +1,23 @@
+{{ attach_library('cove_editions_subtheme/components') }}
+{%
+  set classes = [
+    'paragraph',
+    'paragraph--type--' ~ paragraph.bundle|clean_class,
+    not paragraph.isPublished() ? 'paragraph--unpublished',
+    'cove-component',
+    'cove-hero',
+    paragraph.field_height.value == 'full' ? 'cove-hero--full',
+    paragraph.field_parallax.value ? 'cove-hero--parallax',
+  ]
+%}
+{% if hero_image_url %}
+  {% set attributes = attributes.setAttribute('style', 'background-image: url("' ~ hero_image_url|replace({'"': '%22'}) ~ '");') %}
+{% endif %}
+<div{{ attributes.addClass(classes) }}>
+  <div class="cove-hero__box">
+    {% if paragraph.field_title.value %}
+      <h2 class="cove-hero__title">{{ paragraph.field_title.value }}</h2>
+    {% endif %}
+    {{ content.field_text }}
+  </div>
+</div>
