@@ -10,19 +10,11 @@ dependencies:
     - paragraphs.paragraphs_type.grid
   module:
     - entity_reference_revisions
-    - options
 id: paragraph.grid.default
 targetEntityType: paragraph
 bundle: grid
 mode: default
 content:
-  field_columns:
-    type: list_default
-    label: hidden
-    settings: {  }
-    third_party_settings: {  }
-    weight: 1
-    region: content
   field_items:
     type: entity_reference_revisions_entity_view
     label: hidden
@@ -31,13 +23,6 @@ content:
       link: ''
     third_party_settings: {  }
     weight: 3
-    region: content
-  field_style:
-    type: list_default
-    label: hidden
-    settings: {  }
-    third_party_settings: {  }
-    weight: 2
     region: content
   field_title:
     type: string
@@ -49,3 +34,5 @@ content:
     region: content
 hidden:
   breadcrumbs: true
+  field_columns: true
+  field_style: true

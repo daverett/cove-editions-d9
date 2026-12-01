@@ -7,27 +7,11 @@ dependencies:
     - field.field.paragraph.embed.field_embed
     - field.field.paragraph.embed.field_title
     - paragraphs.paragraphs_type.embed
-  module:
-    - options
 id: paragraph.embed.default
 targetEntityType: paragraph
 bundle: embed
 mode: default
 content:
-  field_background:
-    type: list_default
-    label: hidden
-    settings: {  }
-    third_party_settings: {  }
-    weight: 2
-    region: content
-  field_embed:
-    type: list_default
-    label: hidden
-    settings: {  }
-    third_party_settings: {  }
-    weight: 0
-    region: content
   field_title:
     type: string
     label: hidden
@@ -38,3 +22,5 @@ content:
     region: content
 hidden:
   breadcrumbs: true
+  field_background: true
+  field_embed: true

@@ -13,9 +13,11 @@ entity_type: paragraph
 bundle: text
 label: Alignment
 description: ''
-required: false
+required: true
 translatable: true
-default_value: {  }
+default_value:
+  -
+    value: left
 default_value_callback: ''
 settings: {  }
 field_type: list_string

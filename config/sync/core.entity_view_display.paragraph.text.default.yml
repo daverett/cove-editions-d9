@@ -8,27 +8,12 @@ dependencies:
     - field.field.paragraph.text.field_text
     - paragraphs.paragraphs_type.text
   module:
-    - options
     - text
 id: paragraph.text.default
 targetEntityType: paragraph
 bundle: text
 mode: default
 content:
-  field_alignment:
-    type: list_default
-    label: hidden
-    settings: {  }
-    third_party_settings: {  }
-    weight: 2
-    region: content
-  field_background:
-    type: list_default
-    label: hidden
-    settings: {  }
-    third_party_settings: {  }
-    weight: 1
-    region: content
   field_text:
     type: text_default
     label: hidden
@@ -38,3 +23,5 @@ content:
     region: content
 hidden:
   breadcrumbs: true
+  field_alignment: true
+  field_background: true

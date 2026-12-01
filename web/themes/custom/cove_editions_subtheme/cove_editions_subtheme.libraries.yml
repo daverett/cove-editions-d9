@@ -23,6 +23,11 @@ global-styling:
   css:
     theme:
       css/dxpr_theme_subtheme.css: {weight: 6}
+
+components:
+  css:
+    theme:
+      css/components.css: {}
       
 bootstrap-3:
   css:

@@ -12,14 +12,14 @@ type: list_string
 settings:
   allowed_values:
     -
-      value: none
-      label: None
+      value: white
+      label: White
     -
       value: light
-      label: Light
+      label: 'Light grey'
     -
-      value: dark
-      label: Dark
+      value: teal
+      label: Teal
   allowed_values_function: ''
 module: options
 locked: false

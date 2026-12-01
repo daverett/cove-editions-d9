@@ -1,0 +1,35 @@
+/* Styles for Paragraphs-based landing page components. */
+
+.cove-bg--white,
+.cove-bg--light,
+.cove-bg--teal {
+  padding-top: 80px;
+  padding-bottom: 80px;
+}
+
+/* Margins collapse on full width pages: add back the gap before the footer. */
+.field--name-field-components > .field__item:last-child > .cove-component:not(.cove-bg--white, .cove-bg--light, .cove-bg--teal) {
+  padding-bottom: 20px;
+}
+
+/* Off-white taken from the DXPR home page sections. */
+.cove-bg--white {
+  background-color: #fffffe;
+}
+
+.cove-bg--light {
+  background-color: #e3e1df;
+}
+
+/* The theme colors headings and link hovers through these variables. */
+.cove-bg--teal {
+  background-color: #279eb2;
+  color: #e3e1df;
+  --dxt-color-headings: #e3e1df;
+  --bs-heading-color: #e3e1df;
+}
+
+.cove-bg--teal a {
+  color: inherit;
+  text-decoration: underline;
+}
