@@ -1,0 +1,5 @@
+<div{{ attributes.addClass('cove-grid__items') }}>
+  {% for item in items %}
+    <div{{ item.attributes.addClass('cove-grid__col') }}>{{ item.content }}</div>
+  {% endfor %}
+</div>

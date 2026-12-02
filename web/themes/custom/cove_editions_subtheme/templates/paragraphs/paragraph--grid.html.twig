@@ -1,0 +1,23 @@
+{{ attach_library('cove_editions_subtheme/components') }}
+{% set style = paragraph.field_style.value ?: 'card' %}
+{% set columns = paragraph.field_columns.value ?: 3 %}
+{%
+  set classes = [
+    'paragraph',
+    'paragraph--type--' ~ paragraph.bundle|clean_class,
+    not paragraph.isPublished() ? 'paragraph--unpublished',
+    'cove-component',
+    'cove-grid',
+    'cove-grid--' ~ style|clean_class,
+    'cove-grid--cols-' ~ columns,
+    paragraph.field_background.value ? 'cove-bg--' ~ paragraph.field_background.value,
+  ]
+%}
+<div{{ attributes.addClass(classes) }}>
+  <div class="container">
+    {% if paragraph.field_title.value %}
+      <h2 class="cove-grid__title">{{ paragraph.field_title.value }}</h2>
+    {% endif %}
+    {{ content.field_items }}
+  </div>
+</div>

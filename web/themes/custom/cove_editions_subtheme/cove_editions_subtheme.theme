@@ -207,6 +207,37 @@ function cove_editions_subtheme_preprocess_views_view__cove_og_content(array &$v
 }
 
 /**
+ * Gets the image of a paragraph's media field, with its cache metadata.
+ *
+ * @return array{url: string, alt: string}|null
+ *   The original file URL and alt text, or NULL when there is no usable image.
+ */
+function _cove_editions_subtheme_paragraph_image(ParagraphInterface $paragraph, CacheableMetadata $cacheability): ?array {
+  if (!$paragraph->hasField('field_media') || $paragraph->get('field_media')->isEmpty()) {
+    return NULL;
+  }
+  $media = $paragraph->get('field_media')->entity;
+  if (!$media instanceof MediaInterface) {
+    return NULL;
+  }
+  $cacheability->addCacheableDependency($media);
+  // Anonymous users lack "view media", so only the published status is checked.
+  if (!$media->isPublished() || !$media->hasField('field_media_image') || $media->get('field_media_image')->isEmpty()) {
+    return NULL;
+  }
+  $item = $media->get('field_media_image')->first();
+  $file = $item?->entity;
+  if (!$file instanceof FileInterface) {
+    return NULL;
+  }
+  $cacheability->addCacheableDependency($file);
+  return [
+    'url' => \Drupal::service('file_url_generator')->generateString($file->getFileUri()),
+    'alt' => (string) ($item->alt ?? ''),
+  ];
+}
+
+/**
  * Implements hook_preprocess_paragraph__hero().
  *
  * The image is a CSS background, so its URL and cache tags are added here.
@@ -214,21 +245,49 @@ function cove_editions_subtheme_preprocess_views_view__cove_og_content(array &$v
 function cove_editions_subtheme_preprocess_paragraph__hero(array &$variables): void {
   $variables['hero_image_url'] = NULL;
   $paragraph = $variables['paragraph'] ?? NULL;
-  if (!$paragraph instanceof ParagraphInterface || !$paragraph->hasField('field_media') || $paragraph->get('field_media')->isEmpty()) {
+  if (!$paragraph instanceof ParagraphInterface) {
     return;
   }
-  $media = $paragraph->get('field_media')->entity;
-  if (!$media instanceof MediaInterface) {
+  $cacheability = new CacheableMetadata();
+  $image = _cove_editions_subtheme_paragraph_image($paragraph, $cacheability);
+  $variables['hero_image_url'] = $image['url'] ?? NULL;
+  $cacheability->applyTo($variables);
+}
+
+/**
+ * Implements hook_preprocess_paragraph__grid_item().
+ *
+ * The layout depends on the style of the parent grid.
+ */
+function cove_editions_subtheme_preprocess_paragraph__grid_item(array &$variables): void {
+  $variables['grid_style'] = 'card';
+  $variables['item_image'] = NULL;
+  $variables['item_link'] = NULL;
+  $paragraph = $variables['paragraph'] ?? NULL;
+  if (!$paragraph instanceof ParagraphInterface) {
     return;
   }
-  $cacheability = CacheableMetadata::createFromObject($media);
-  // Anonymous users lack "view media", so only the published status is checked.
-  if ($media->isPublished() && $media->hasField('field_media_image') && !$media->get('field_media_image')->isEmpty()) {
-    $file = $media->get('field_media_image')->entity;
-    if ($file instanceof FileInterface) {
-      $cacheability->addCacheableDependency($file);
-      $variables['hero_image_url'] = \Drupal::service('file_url_generator')->generateString($file->getFileUri());
+  $cacheability = new CacheableMetadata();
+  $parent = $paragraph->getParentEntity();
+  if ($parent instanceof ParagraphInterface && $parent->hasField('field_style') && !$parent->get('field_style')->isEmpty()) {
+    $cacheability->addCacheableDependency($parent);
+    $variables['grid_style'] = $parent->get('field_style')->value;
+  }
+  $variables['item_image'] = _cove_editions_subtheme_paragraph_image($paragraph, $cacheability);
+  if ($paragraph->hasField('field_link') && !$paragraph->get('field_link')->isEmpty()) {
+    $link = $paragraph->get('field_link')->first();
+    $url = $link->getUrl();
+    if ($url->isRouted() && in_array($url->getRouteName(), ['<nolink>', '<none>'], TRUE)) {
+      $cacheability->applyTo($variables);
+      return;
     }
+    $generated = $url->toString(TRUE);
+    $cacheability->addCacheableDependency($generated);
+    $variables['item_link'] = [
+      'url' => $generated->getGeneratedUrl(),
+      'title' => (string) $link->title,
+      'external' => $url->isExternal(),
+    ];
   }
   $cacheability->applyTo($variables);
 }

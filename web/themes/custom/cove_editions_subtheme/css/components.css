@@ -17,6 +17,27 @@
   background-color: #fffffe;
 }
 
+/* Consecutive components with the same background read as one section. */
+.field__item:has(> .cove-bg--white) + .field__item > .cove-bg--white,
+.field__item:has(> .cove-bg--light) + .field__item > .cove-bg--light,
+.field__item:has(> .cove-bg--teal) + .field__item > .cove-bg--teal {
+  padding-top: 0;
+}
+
+.field__item:has(> .cove-bg--white):has(+ .field__item > .cove-bg--white) > .cove-bg--white,
+.field__item:has(> .cove-bg--light):has(+ .field__item > .cove-bg--light) > .cove-bg--light,
+.field__item:has(> .cove-bg--teal):has(+ .field__item > .cove-bg--teal) > .cove-bg--teal {
+  display: flow-root;
+  padding-bottom: 0;
+}
+
+/* A margin, so the last paragraph margin collapses into the gap. */
+.field__item:has(> .cove-bg--white):has(+ .field__item > .cove-bg--white) > .cove-bg--white > .container,
+.field__item:has(> .cove-bg--light):has(+ .field__item > .cove-bg--light) > .cove-bg--light > .container,
+.field__item:has(> .cove-bg--teal):has(+ .field__item > .cove-bg--teal) > .cove-bg--teal > .container {
+  margin-bottom: 40px;
+}
+
 .cove-bg--light {
   background-color: #e3e1df;
 }
@@ -29,7 +50,7 @@
   --bs-heading-color: #e3e1df;
 }
 
-.cove-bg--teal a {
+.cove-bg--teal a:not(.cove-button) {
   color: inherit;
   text-decoration: underline;
 }
@@ -89,4 +110,113 @@
   .cove-hero__box {
     animation: none;
   }
+}
+
+.cove-grid__title {
+  text-align: center;
+}
+
+.cove-grid__items {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0 -15px;
+}
+
+.cove-grid__col {
+  flex: 0 0 100%;
+  max-width: 100%;
+  min-width: 0;
+  padding: 0 15px;
+}
+
+.cove-grid__heading {
+  overflow-wrap: anywhere;
+}
+
+/* Logos stay on two columns on small screens, as in the DXPR layout. */
+.cove-grid--logo.cove-grid--cols-2 .cove-grid__col {
+  flex-basis: 50%;
+  max-width: 50%;
+}
+
+@media (min-width: 768px) {
+  .cove-grid--cols-2 .cove-grid__col {
+    flex-basis: 50%;
+    max-width: 50%;
+  }
+
+  .cove-grid--cols-3 .cove-grid__col {
+    flex-basis: 33.3333%;
+    max-width: 33.3333%;
+  }
+
+  .cove-grid--cols-4 .cove-grid__col {
+    flex-basis: 25%;
+    max-width: 25%;
+  }
+}
+
+.cove-grid--card .cove-grid__image {
+  display: block;
+  width: 100%;
+  margin-bottom: 15px;
+}
+
+.cove-button {
+  display: inline-block;
+  margin: 10px 0;
+  padding: 6px 12px;
+  border: 1px solid #25597c;
+  border-radius: 3px;
+  background-color: #25597c;
+  color: #f3f2ee;
+  font-size: 16px;
+  line-height: 24px;
+  text-decoration: none;
+}
+
+.cove-button:hover,
+.cove-button:focus {
+  border-color: #279eb2;
+  background-color: #279eb2;
+  color: #f3f2ee;
+}
+
+/* Gives the button the height of the original DXPR one. */
+.cove-button__label {
+  display: block;
+  margin-bottom: 10px;
+  line-height: 25.6px;
+}
+
+.cove-grid--titled .cove-grid__col + .cove-grid__col {
+  margin-top: 40px;
+}
+
+.cove-grid--titled .cove-grid__heading {
+  text-align: center;
+}
+
+.cove-grid--titled .cove-grid__media,
+.cove-grid--logo .cove-grid__media {
+  display: block;
+  text-align: center;
+}
+
+.cove-grid--titled .cove-grid__image {
+  width: 50%;
+}
+
+.cove-grid--logo .cove-grid__image {
+  width: 200px;
+  max-width: 100%;
+}
+
+/* Logo rows overlap slightly, as in the DXPR layout. */
+.cove-grid--logo .cove-grid__col {
+  margin-bottom: -30px;
+}
+
+.cove-grid--card .cove-grid__col {
+  margin-bottom: 30px;
 }

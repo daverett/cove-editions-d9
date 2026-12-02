@@ -13,13 +13,13 @@ settings:
   allowed_values:
     -
       value: card
-      label: Card
+      label: 'Card (image, title, text, button)'
+    -
+      value: titled
+      label: 'Title above image'
     -
       value: logo
       label: Logo
-    -
-      value: plain
-      label: Plain
   allowed_values_function: ''
 module: options
 locked: false

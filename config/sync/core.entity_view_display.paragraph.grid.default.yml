@@ -3,6 +3,7 @@ langcode: en
 status: true
 dependencies:
   config:
+    - field.field.paragraph.grid.field_background
     - field.field.paragraph.grid.field_columns
     - field.field.paragraph.grid.field_items
     - field.field.paragraph.grid.field_style
@@ -24,15 +25,9 @@ content:
     third_party_settings: {  }
     weight: 3
     region: content
-  field_title:
-    type: string
-    label: hidden
-    settings:
-      link_to_entity: false
-    third_party_settings: {  }
-    weight: 0
-    region: content
 hidden:
   breadcrumbs: true
+  field_background: true
   field_columns: true
   field_style: true
+  field_title: true

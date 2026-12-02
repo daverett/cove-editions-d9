@@ -3,6 +3,7 @@ langcode: en
 status: true
 dependencies:
   config:
+    - field.field.paragraph.grid.field_background
     - field.field.paragraph.grid.field_columns
     - field.field.paragraph.grid.field_items
     - field.field.paragraph.grid.field_style
@@ -15,6 +16,12 @@ targetEntityType: paragraph
 bundle: grid
 mode: default
 content:
+  field_background:
+    type: options_select
+    weight: 3
+    region: content
+    settings: {  }
+    third_party_settings: {  }
   field_columns:
     type: options_select
     weight: 1
@@ -23,7 +30,7 @@ content:
     third_party_settings: {  }
   field_items:
     type: paragraphs
-    weight: 3
+    weight: 4
     region: content
     settings:
       title: Component
