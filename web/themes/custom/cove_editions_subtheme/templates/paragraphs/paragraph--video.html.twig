@@ -1,0 +1,19 @@
+{{ attach_library('cove_editions_subtheme/components') }}
+{%
+  set classes = [
+    'paragraph',
+    'paragraph--type--' ~ paragraph.bundle|clean_class,
+    not paragraph.isPublished() ? 'paragraph--unpublished',
+    'cove-component',
+    'cove-video',
+  ]
+%}
+<div{{ attributes.addClass(classes) }}>
+  {% if video %}
+    <div class="container">
+      <div class="cove-video__frame">
+        {{ video }}
+      </div>
+    </div>
+  {% endif %}
+</div>

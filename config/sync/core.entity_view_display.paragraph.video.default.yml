@@ -9,14 +9,7 @@ id: paragraph.video.default
 targetEntityType: paragraph
 bundle: video
 mode: default
-content:
-  field_video:
-    type: entity_reference_label
-    label: hidden
-    settings:
-      link: true
-    third_party_settings: {  }
-    weight: 0
-    region: content
+content: {  }
 hidden:
   breadcrumbs: true
+  field_video: true

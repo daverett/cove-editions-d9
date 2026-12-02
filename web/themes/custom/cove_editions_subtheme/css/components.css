@@ -233,3 +233,20 @@
 .cove-accordion__title {
   text-align: center;
 }
+
+/* 16:9 full width frame, as the DXPR video element. */
+.cove-video__frame {
+  margin-bottom: 20px;
+  aspect-ratio: 16 / 9;
+}
+
+.cove-video__frame .field,
+.cove-video__frame .media {
+  height: 100%;
+}
+
+.cove-video__frame iframe.media-oembed-content {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
