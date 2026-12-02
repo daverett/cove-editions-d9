@@ -1,0 +1,22 @@
+{{ attach_library('cove_editions_subtheme/components') }}
+{%
+  set classes = [
+    'paragraph',
+    'paragraph--type--' ~ paragraph.bundle|clean_class,
+    not paragraph.isPublished() ? 'paragraph--unpublished',
+    'cove-component',
+    'cove-embed',
+    'cove-embed--' ~ paragraph.field_embed.value|clean_class,
+    paragraph.field_background.value ? 'cove-bg--' ~ paragraph.field_background.value,
+  ]
+%}
+{% if embed %}
+  <div{{ attributes.addClass(classes) }}>
+    <div class="container">
+      {% if paragraph.field_title.value %}
+        <h2 class="cove-embed__title">{{ paragraph.field_title.value }}</h2>
+      {% endif %}
+      {{ embed }}
+    </div>
+  </div>
+{% endif %}

@@ -250,3 +250,13 @@
   width: 100%;
   height: 100%;
 }
+
+.cove-embed__title {
+  text-align: center;
+  font-size: 36px;
+}
+
+/* Gap of one empty text line under the title (line height and paragraph margins). */
+.cove-embed__title + .search-block-form {
+  margin-top: calc(1.6em + 20px);
+}

@@ -11,16 +11,9 @@ id: paragraph.embed.default
 targetEntityType: paragraph
 bundle: embed
 mode: default
-content:
-  field_title:
-    type: string
-    label: hidden
-    settings:
-      link_to_entity: false
-    third_party_settings: {  }
-    weight: 1
-    region: content
+content: {  }
 hidden:
   breadcrumbs: true
   field_background: true
   field_embed: true
+  field_title: true
