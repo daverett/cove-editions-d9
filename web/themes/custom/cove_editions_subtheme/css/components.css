@@ -1,5 +1,10 @@
 /* Styles for Paragraphs-based landing page components. */
 
+/* Same as the theme settings rule for DXPR pages: components handle their own spacing. */
+.page-node-type-landing-page .main-container section {
+  margin-bottom: 0;
+}
+
 .cove-bg--white,
 .cove-bg--light,
 .cove-bg--teal {
@@ -7,9 +12,9 @@
   padding-bottom: 80px;
 }
 
-/* Margins collapse on full width pages: add back the gap before the footer. */
-.field--name-field-components > .field__item:last-child > .cove-component:not(.cove-bg--white, .cove-bg--light, .cove-bg--teal, .cove-hero) {
-  padding-bottom: 20px;
+/* Same gap before the footer as a standard page. */
+.field--name-field-components > .field__item:last-child > .cove-component:not(.cove-bg--white, .cove-bg--light, .cove-bg--teal, .cove-hero, .cove-accordion) {
+  padding-bottom: 30px;
 }
 
 /* Off-white taken from the DXPR home page sections. */
@@ -219,4 +224,12 @@
 
 .cove-grid--card .cove-grid__col {
   margin-bottom: 30px;
+}
+
+.cove-accordion {
+  padding-bottom: 80px;
+}
+
+.cove-accordion__title {
+  text-align: center;
 }

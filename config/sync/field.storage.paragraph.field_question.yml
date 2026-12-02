@@ -1,4 +1,4 @@
-uuid: 6acdd306-0291-4904-baa2-a2427a42aad7
+uuid: db455dcb-7fbf-4d6c-8820-4c839479cc76
 langcode: en
 status: true
 dependencies:
@@ -7,11 +7,9 @@ dependencies:
 id: paragraph.field_question
 field_name: field_question
 entity_type: paragraph
-type: string
+type: string_long
 settings:
-  max_length: 255
   case_sensitive: false
-  is_ascii: false
 module: core
 locked: false
 cardinality: 1

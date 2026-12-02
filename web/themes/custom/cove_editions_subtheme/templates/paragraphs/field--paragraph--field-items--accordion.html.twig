@@ -1,0 +1,16 @@
+{# The uuid keeps ids unique in a node preview, before the paragraph has an id. #}
+{% set accordion_id = 'cove-accordion-' ~ (element['#object'].id() ?: element['#object'].uuid.value) %}
+<div{{ attributes.addClass('accordion').setAttribute('id', accordion_id) }}>
+  {% for item in items %}
+    {% set question = item.content['#paragraph'].field_question.value %}
+    {% set panel_id = accordion_id ~ '-' ~ loop.index %}
+    <div class="accordion-item">
+      <h2 class="accordion-header">
+        <button id="{{ panel_id }}-button" class="accordion-button{{ loop.first ? '' : ' collapsed' }}" type="button" data-bs-toggle="collapse" data-bs-target="#{{ panel_id }}" aria-expanded="{{ loop.first ? 'true' : 'false' }}" aria-controls="{{ panel_id }}">{{ question }}</button>
+      </h2>
+      <div id="{{ panel_id }}" class="collapse{{ loop.first ? ' show' }}" data-bs-parent="#{{ accordion_id }}" role="region" aria-labelledby="{{ panel_id }}-button">
+        <div class="accordion-body">{{ item.content }}</div>
+      </div>
+    </div>
+  {% endfor %}
+</div>
