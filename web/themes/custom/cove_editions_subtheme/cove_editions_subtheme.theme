@@ -329,15 +329,11 @@ function cove_editions_subtheme_preprocess_paragraph__embed(array &$variables): 
   $value = $paragraph->get('field_embed')->value;
   $plugin_id = match ($value) {
     'search' => 'search_form_block',
-    // The latest editions carousel comes with COVE-90.
-    'latest_editions' => NULL,
-    default => FALSE,
+    'latest_editions' => 'views_block:frontpage_slider-latest_editions',
+    default => NULL,
   };
-  if ($plugin_id === FALSE) {
-    \Drupal::logger('cove_editions_subtheme')->warning('Unknown embed value "@value" on paragraph @id.', ['@value' => $value, '@id' => $paragraph->id()]);
-    return;
-  }
   if ($plugin_id === NULL) {
+    \Drupal::logger('cove_editions_subtheme')->warning('Unknown embed value "@value" on paragraph @id.', ['@value' => $value, '@id' => $paragraph->id()]);
     return;
   }
   $block = \Drupal::service('plugin.manager.block')->createInstance($plugin_id, []);
@@ -346,8 +342,15 @@ function cove_editions_subtheme_preprocess_paragraph__embed(array &$variables): 
     return;
   }
   $access = $block->access(\Drupal::currentUser(), TRUE);
+  $cacheability = CacheableMetadata::createFromObject($access);
   if ($access->isAllowed()) {
-    $variables['embed'] = $block->build();
+    $build = $block->build();
+    // Keeps the block cache tags when it is empty, so the section comes back with new content.
+    $cacheability->addCacheableDependency(CacheableMetadata::createFromRenderArray($build));
+    // An empty block still returns its cache metadata.
+    if (array_diff_key($build, ['#cache' => TRUE]) !== []) {
+      $variables['embed'] = $build;
+    }
   }
-  CacheableMetadata::createFromObject($access)->applyTo($variables);
+  $cacheability->applyTo($variables);
 }

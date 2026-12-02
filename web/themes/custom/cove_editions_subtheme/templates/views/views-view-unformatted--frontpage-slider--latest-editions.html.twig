@@ -1,0 +1,20 @@
+{# Bootstrap 5 carousel, one edition per slide. #}
+{{ attach_library('cove_editions_subtheme/carousel') }}
+{% set carousel_id = 'cove-carousel-' ~ view.dom_id %}
+<div id="{{ carousel_id }}" class="carousel slide cove-carousel" data-bs-ride="carousel" data-bs-interval="7000" data-bs-pause="hover">
+  <div class="carousel-inner">
+    {% for row in rows %}
+      <div{{ row.attributes.addClass(default_row_class ? 'views-row', 'carousel-item', loop.first ? 'active') }}>
+        {{- row.content -}}
+      </div>
+    {% endfor %}
+  </div>
+  {% if rows|length > 1 %}
+    <button class="cove-carousel__nav cove-carousel__nav--prev" type="button" data-bs-target="#{{ carousel_id }}" data-bs-slide="prev">
+      <span class="visually-hidden">{{ 'Previous'|t }}</span>
+    </button>
+    <button class="cove-carousel__nav cove-carousel__nav--next" type="button" data-bs-target="#{{ carousel_id }}" data-bs-slide="next">
+      <span class="visually-hidden">{{ 'Next'|t }}</span>
+    </button>
+  {% endif %}
+</div>

@@ -920,3 +920,44 @@ display:
         - 'config:field.storage.node.body'
         - 'config:field.storage.node.field_index_banner'
         - 'config:field.storage.node.field_main_author'
+  latest_editions:
+    id: latest_editions
+    display_title: 'Latest editions carousel'
+    display_plugin: block
+    position: 8
+    display_options:
+      pager:
+        type: some
+        options:
+          offset: 0
+          items_per_page: 5
+      style:
+        type: default
+        options:
+          grouping: {  }
+          row_class: ''
+          default_row_class: true
+      row:
+        type: fields
+        options:
+          default_field_elements: true
+          inline: {  }
+          separator: ' | '
+          hide_empty: false
+      defaults:
+        pager: false
+        style: false
+        row: false
+      display_description: 'Carousel of the latest editions, used by the embed paragraph.'
+      display_extenders: {  }
+      block_hide_empty: true
+    cache_metadata:
+      max-age: -1
+      contexts:
+        - 'languages:language_content'
+        - 'languages:language_interface'
+        - 'user.node_grants:view'
+      tags:
+        - 'config:field.storage.node.body'
+        - 'config:field.storage.node.field_index_banner'
+        - 'config:field.storage.node.field_main_author'

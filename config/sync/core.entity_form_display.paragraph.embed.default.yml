@@ -5,8 +5,11 @@ dependencies:
   config:
     - field.field.paragraph.embed.field_background
     - field.field.paragraph.embed.field_embed
+    - field.field.paragraph.embed.field_text
     - field.field.paragraph.embed.field_title
     - paragraphs.paragraphs_type.embed
+  module:
+    - text
 id: paragraph.embed.default
 targetEntityType: paragraph
 bundle: embed
@@ -14,7 +17,7 @@ mode: default
 content:
   field_background:
     type: options_select
-    weight: 2
+    weight: 3
     region: content
     settings: {  }
     third_party_settings: {  }
@@ -23,6 +26,14 @@ content:
     weight: 0
     region: content
     settings: {  }
+    third_party_settings: {  }
+  field_text:
+    type: text_textarea
+    weight: 2
+    region: content
+    settings:
+      rows: 5
+      placeholder: ''
     third_party_settings: {  }
   field_title:
     type: string_textfield
