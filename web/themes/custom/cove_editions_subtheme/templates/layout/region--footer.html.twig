@@ -1,0 +1,10 @@
+{{ attach_library('cove_editions_subtheme/components') }}
+{% if content %}
+  <div{{ attributes.addClass('region', 'region-' ~ region|clean_class) }}>
+    <div class="cove-footer container">
+      <div class="row">
+        {{ content }}
+      </div>
+    </div>
+  </div>
+{% endif %}

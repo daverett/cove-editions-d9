@@ -7,6 +7,8 @@
  * Place your custom PHP code in this file.
  */
 
+use Drupal\block\BlockInterface;
+use Drupal\block\Entity\Block;
 use Drupal\Core\Block\BlockPluginInterface;
 use Drupal\Core\Cache\CacheableMetadata;
 use Drupal\file\FileInterface;
@@ -105,6 +107,22 @@ function cove_editions_subtheme_preprocess_block(&$variables) {
   // Include DXPR Theme full search block css library.
   if ($variables['plugin_id'] === 'full_screen_search') {
     $variables['#attached']['library'][] = 'cove_editions_subtheme/dxpr-theme-full-screen-search';
+  }
+}
+
+/**
+ * Implements hook_theme_suggestions_block_alter().
+ */
+function cove_editions_subtheme_theme_suggestions_block_alter(array &$suggestions, array $variables): void {
+  // Footer blocks are the footer row columns. Blocks placed outside the block
+  // layout (Layout Builder) have no #id.
+  $block_id = $variables['elements']['#id'] ?? NULL;
+  if (!is_string($block_id)) {
+    return;
+  }
+  $block = Block::load($block_id);
+  if ($block instanceof BlockInterface && $block->getRegion() === 'footer') {
+    $suggestions[] = 'block__cove_footer';
   }
 }
 

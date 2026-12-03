@@ -1,4 +1,4 @@
-/* Styles for Paragraphs-based landing page components. */
+/* Styles for the Paragraphs landing page components and the site footer. */
 
 /* Same as the theme settings rule for DXPR pages: components handle their own spacing. */
 .page-node-type-landing-page .main-container section {
@@ -384,4 +384,32 @@
   .cove-carousel__nav {
     display: none;
   }
+}
+
+.cove-footer {
+  padding-top: 60px;
+}
+
+/* Full width outline button; the bottom padding stands for the paragraph margin of the old markup. */
+.cove-footer__button {
+  display: block;
+  width: 100%;
+  margin-top: 20px;
+  padding: 10px 10px 20px;
+  line-height: 25.6px;
+}
+
+.cove-footer p:has(> .cove-footer__button) {
+  margin-bottom: 0;
+}
+
+.cove-footer .cove-footer__button:hover,
+.cove-footer .cove-footer__button:focus {
+  background-color: #7a7066;
+  color: #e3e1df;
+}
+
+/* Typed text color of the footer form fields, as in the DXPR footer. */
+.cove-footer .form-control {
+  color: #212529;
 }
