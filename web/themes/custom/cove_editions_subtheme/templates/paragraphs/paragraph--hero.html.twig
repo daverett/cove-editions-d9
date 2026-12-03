@@ -16,7 +16,7 @@
 <div{{ attributes.addClass(classes) }}>
   <div class="cove-hero__box">
     {% if paragraph.field_title.value %}
-      <h2 class="cove-hero__title">{{ paragraph.field_title.value }}</h2>
+      <h2 class="cove-hero__title"><span>{{ paragraph.field_title.value }}</span></h2>
     {% endif %}
     {{ content.field_text }}
   </div>

@@ -18,7 +18,7 @@
       {% if paragraph.field_title.value or paragraph.field_text.value %}
         <div class="cove-embed__header">
           {% if paragraph.field_title.value %}
-            <h2 class="cove-embed__title">{{ paragraph.field_title.value }}</h2>
+            <h2 class="cove-embed__title"><span>{{ paragraph.field_title.value }}</span></h2>
           {% endif %}
           {% if paragraph.field_text.value %}
             <div class="cove-embed__intro">{{ content.field_text }}</div>

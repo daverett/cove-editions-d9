@@ -13,8 +13,14 @@ final class AccordionItem extends Paragraph {
 
   /**
    * {@inheritdoc}
+   *
+   * @param array<string, mixed> $options
+   *   Summary options, see the parent method.
+   *
+   * @return array<string, mixed>
+   *   Summary items keyed by section.
    */
-  public function getSummaryItems(array $options = []) {
+  public function getSummaryItems(array $options = []): array {
     $summary = parent::getSummaryItems($options);
     $question = trim((string) $this->get('field_question')->value);
     if ($question !== '') {

@@ -97,6 +97,12 @@
 .cove-hero__title {
   margin: 0 0 10px;
   color: #fff;
+}
+
+/* Size on the span, as in the DXPR markup: the H2 keeps the theme size, so its
+   letter spacing (0.05em of that size) is the same as on the old pages. */
+.cove-hero__title > span,
+.cove-embed__title > span {
   font-size: 36px;
 }
 
@@ -263,7 +269,6 @@
 
 .cove-embed__title {
   text-align: center;
-  font-size: 36px;
 }
 
 /* Gap of one empty text line under the title (line height and paragraph margins). */
