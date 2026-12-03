@@ -1,0 +1,6 @@
+services:
+  # Above page_cache (200) and below reverse_proxy (300).
+  cove_custom.index_php_redirect:
+    class: Drupal\cove_custom\StackMiddleware\IndexPhpRedirect
+    tags:
+      - { name: http_middleware, priority: 280 }
