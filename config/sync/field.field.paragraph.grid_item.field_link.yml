@@ -12,7 +12,7 @@ field_name: field_link
 entity_type: paragraph
 bundle: grid_item
 label: Link
-description: 'Card style: button, with the link text as label. Other styles: link on the image.'
+description: 'Button, with the link text as label.'
 required: false
 translatable: true
 default_value: {  }

@@ -10,7 +10,7 @@ field_name: field_title
 entity_type: paragraph
 bundle: grid_item
 label: Title
-description: 'Not shown in the Logo style.'
+description: 'Card title.'
 required: false
 translatable: true
 default_value: {  }

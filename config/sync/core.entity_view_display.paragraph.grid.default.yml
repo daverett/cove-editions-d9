@@ -6,7 +6,6 @@ dependencies:
     - field.field.paragraph.grid.field_background
     - field.field.paragraph.grid.field_columns
     - field.field.paragraph.grid.field_items
-    - field.field.paragraph.grid.field_style
     - field.field.paragraph.grid.field_title
     - paragraphs.paragraphs_type.grid
   module:
@@ -29,5 +28,4 @@ hidden:
   breadcrumbs: true
   field_background: true
   field_columns: true
-  field_style: true
   field_title: true

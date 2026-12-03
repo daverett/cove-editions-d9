@@ -277,18 +277,10 @@ function cove_editions_subtheme_preprocess_paragraph__hero(array &$variables): v
  * Grid layout of each list component, which all share the grid templates.
  */
 const COVE_GRID_STYLES = [
+  'grid' => 'card',
   'title_image_list' => 'titled',
+  'logo_list' => 'logo',
 ];
-
-/**
- * Returns the style the editor chose on a grid, card by default.
- */
-function _cove_editions_subtheme_grid_field_style(ParagraphInterface $paragraph): string {
-  if ($paragraph->hasField('field_style') && !$paragraph->get('field_style')->isEmpty()) {
-    return (string) $paragraph->get('field_style')->value;
-  }
-  return 'card';
-}
 
 /**
  * Implements hook_theme_suggestions_HOOK_alter() for paragraph templates.
@@ -299,10 +291,10 @@ function cove_editions_subtheme_theme_suggestions_paragraph_alter(array &$sugges
     return;
   }
   $bundle = $paragraph->bundle();
-  if (isset(COVE_GRID_STYLES[$bundle])) {
+  if (isset(COVE_GRID_STYLES[$bundle]) && $bundle !== 'grid') {
     $suggestions[] = 'paragraph__grid';
   }
-  if ($bundle === 'title_image_item') {
+  if (in_array($bundle, ['title_image_item', 'logo_item'], TRUE)) {
     $suggestions[] = 'paragraph__grid_item';
   }
 }
@@ -312,7 +304,7 @@ function cove_editions_subtheme_theme_suggestions_paragraph_alter(array &$sugges
  */
 function cove_editions_subtheme_theme_suggestions_field_alter(array &$suggestions, array $variables): void {
   $element = $variables['element'];
-  if (($element['#entity_type'] ?? NULL) === 'paragraph' && ($element['#field_name'] ?? NULL) === 'field_items' && ($element['#bundle'] ?? NULL) === 'title_image_list') {
+  if (($element['#entity_type'] ?? NULL) === 'paragraph' && ($element['#field_name'] ?? NULL) === 'field_items' && in_array($element['#bundle'] ?? NULL, ['title_image_list', 'logo_list'], TRUE)) {
     $suggestions[] = 'field__paragraph__field_items__grid';
   }
 }
@@ -327,7 +319,7 @@ function cove_editions_subtheme_preprocess_paragraph__grid(array &$variables): v
   if (!$paragraph instanceof ParagraphInterface) {
     return;
   }
-  $variables['grid_style'] = COVE_GRID_STYLES[$paragraph->bundle()] ?? _cove_editions_subtheme_grid_field_style($paragraph);
+  $variables['grid_style'] = COVE_GRID_STYLES[$paragraph->bundle()] ?? 'card';
   if ($variables['grid_style'] === 'titled') {
     $variables['grid_columns'] = 1;
   }
@@ -353,7 +345,7 @@ function cove_editions_subtheme_preprocess_paragraph__grid_item(array &$variable
   $parent = $paragraph->getParentEntity();
   if ($parent instanceof ParagraphInterface) {
     $cacheability->addCacheableDependency($parent);
-    $variables['grid_style'] = COVE_GRID_STYLES[$parent->bundle()] ?? _cove_editions_subtheme_grid_field_style($parent);
+    $variables['grid_style'] = COVE_GRID_STYLES[$parent->bundle()] ?? 'card';
   }
   $variables['item_image'] = _cove_editions_subtheme_paragraph_image($paragraph, $cacheability);
   if ($paragraph->hasField('field_link') && !$paragraph->get('field_link')->isEmpty()) {

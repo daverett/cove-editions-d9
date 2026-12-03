@@ -9,6 +9,7 @@ dependencies:
     - paragraphs.paragraphs_type.embed
     - paragraphs.paragraphs_type.grid
     - paragraphs.paragraphs_type.hero
+    - paragraphs.paragraphs_type.logo_list
     - paragraphs.paragraphs_type.text
     - paragraphs.paragraphs_type.title_image_list
     - paragraphs.paragraphs_type.video
@@ -35,6 +36,7 @@ settings:
       video: video
       embed: embed
       title_image_list: title_image_list
+      logo_list: logo_list
     negate: 0
     target_bundles_drag_drop: {  }
 field_type: entity_reference_revisions

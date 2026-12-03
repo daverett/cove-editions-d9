@@ -1,0 +1,31 @@
+uuid: 2dd75936-899b-4e70-b83e-98d8cfa6bb04
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.logo_list.field_background
+    - field.field.paragraph.logo_list.field_columns
+    - field.field.paragraph.logo_list.field_items
+    - field.field.paragraph.logo_list.field_title
+    - paragraphs.paragraphs_type.logo_list
+  module:
+    - entity_reference_revisions
+id: paragraph.logo_list.default
+targetEntityType: paragraph
+bundle: logo_list
+mode: default
+content:
+  field_items:
+    type: entity_reference_revisions_entity_view
+    label: hidden
+    settings:
+      view_mode: default
+      link: ''
+    third_party_settings: {  }
+    weight: 3
+    region: content
+hidden:
+  breadcrumbs: true
+  field_background: true
+  field_columns: true
+  field_title: true

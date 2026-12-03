@@ -3,8 +3,8 @@ langcode: en
 status: true
 dependencies: {  }
 id: grid
-label: Grid
+label: 'Cards (33/33/33)'
 icon_uuid: null
 icon_default: null
-description: 'Cards, titled images or logos in columns.'
+description: 'Image cards with a title, text and button.'
 behavior_plugins: {  }

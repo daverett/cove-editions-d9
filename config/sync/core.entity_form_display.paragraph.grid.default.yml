@@ -6,7 +6,6 @@ dependencies:
     - field.field.paragraph.grid.field_background
     - field.field.paragraph.grid.field_columns
     - field.field.paragraph.grid.field_items
-    - field.field.paragraph.grid.field_style
     - field.field.paragraph.grid.field_title
     - paragraphs.paragraphs_type.grid
   module:
@@ -45,12 +44,6 @@ content:
       features:
         collapse_edit_all: collapse_edit_all
         duplicate: duplicate
-    third_party_settings: {  }
-  field_style:
-    type: options_select
-    weight: 2
-    region: content
-    settings: {  }
     third_party_settings: {  }
   field_title:
     type: string_textfield
