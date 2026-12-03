@@ -15,9 +15,6 @@ settings:
       value: card
       label: 'Card (image, title, text, button)'
     -
-      value: titled
-      label: 'Title above image'
-    -
       value: logo
       label: Logo
   allowed_values_function: ''

@@ -1,0 +1,19 @@
+uuid: a73ce66d-fac1-42e0-b240-7ee48cf585ac
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_title
+    - paragraphs.paragraphs_type.title_image_list
+id: paragraph.title_image_list.field_title
+field_name: field_title
+entity_type: paragraph
+bundle: title_image_list
+label: Title
+description: 'Optional heading above the items.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

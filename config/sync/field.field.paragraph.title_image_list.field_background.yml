@@ -1,0 +1,21 @@
+uuid: 80f4a75c-0f31-40b3-85c7-4042a4009bcb
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_background
+    - paragraphs.paragraphs_type.title_image_list
+  module:
+    - options
+id: paragraph.title_image_list.field_background
+field_name: field_background
+entity_type: paragraph
+bundle: title_image_list
+label: Background
+description: 'Colour of the full-width band.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string

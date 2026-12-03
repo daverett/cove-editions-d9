@@ -1,6 +1,6 @@
 {{ attach_library('cove_editions_subtheme/components') }}
-{% set style = paragraph.field_style.value ?: 'card' %}
-{% set columns = paragraph.field_columns.value ?: 3 %}
+{% set style = grid_style %}
+{% set columns = grid_columns %}
 {%
   set classes = [
     'paragraph',
