@@ -48,11 +48,15 @@
 }
 
 /* The theme colors headings and link hovers through these variables. */
-.cove-bg--teal {
-  background-color: #279eb2;
+.cove-bg--teal,
+.cove-carousel {
   color: #e3e1df;
   --dxt-color-headings: #e3e1df;
   --bs-heading-color: #e3e1df;
+}
+
+.cove-bg--teal {
+  background-color: #279eb2;
 }
 
 .cove-bg--teal a:not(.cove-button) {
@@ -289,9 +293,6 @@
 .cove-carousel {
   padding: 10px;
   background-color: #7a7066;
-  color: #e3e1df;
-  --dxt-color-headings: #e3e1df;
-  --bs-heading-color: #e3e1df;
 }
 
 .cove-carousel a,
