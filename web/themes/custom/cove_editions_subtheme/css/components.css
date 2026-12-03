@@ -217,6 +217,12 @@
   max-width: 100%;
 }
 
+/* A lone last logo is centred, as in the DXPR layout. */
+.cove-grid--logo.cove-grid--cols-2 .cove-grid__col:last-child:nth-child(odd) {
+  margin-right: auto;
+  margin-left: auto;
+}
+
 /* Logo rows overlap slightly, as in the DXPR layout. */
 .cove-grid--logo .cove-grid__col {
   margin-bottom: -30px;

@@ -12,7 +12,7 @@ field_name: field_alignment
 entity_type: paragraph
 bundle: text
 label: Alignment
-description: ''
+description: 'Text centred in the editor stays centred.'
 required: true
 translatable: true
 default_value:

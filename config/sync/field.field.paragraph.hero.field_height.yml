@@ -12,7 +12,7 @@ field_name: field_height
 entity_type: paragraph
 bundle: hero
 label: Height
-description: ''
+description: 'Full: fills the screen. Auto: fits the text.'
 required: true
 translatable: true
 default_value:

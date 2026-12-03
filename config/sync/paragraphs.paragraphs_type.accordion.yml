@@ -6,5 +6,5 @@ id: accordion
 label: Accordion
 icon_uuid: null
 icon_default: null
-description: null
+description: 'Questions with answers that open on click.'
 behavior_plugins: {  }

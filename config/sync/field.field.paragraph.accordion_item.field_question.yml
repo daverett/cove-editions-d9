@@ -10,7 +10,7 @@ field_name: field_question
 entity_type: paragraph
 bundle: accordion_item
 label: Question
-description: ''
+description: 'Shown in the list. The answer opens on click.'
 required: true
 translatable: true
 default_value: {  }

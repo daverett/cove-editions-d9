@@ -12,7 +12,7 @@ field_name: field_columns
 entity_type: paragraph
 bundle: grid
 label: Columns
-description: ''
+description: 'Items per row on desktop.'
 required: true
 translatable: true
 default_value:

@@ -6,5 +6,5 @@ id: hero
 label: Hero
 icon_uuid: null
 icon_default: null
-description: null
+description: 'Full-width image with a title and text.'
 behavior_plugins: {  }

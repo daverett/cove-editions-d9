@@ -14,7 +14,7 @@ field_name: field_text
 entity_type: paragraph
 bundle: grid_item
 label: Text
-description: ''
+description: 'Card style only.'
 required: false
 translatable: true
 default_value: {  }

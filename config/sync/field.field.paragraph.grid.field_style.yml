@@ -12,7 +12,7 @@ field_name: field_style
 entity_type: paragraph
 bundle: grid
 label: Style
-description: ''
+description: 'Card: image, title, text and button. Title above image: one item per row. Logo: image and link only.'
 required: true
 translatable: true
 default_value:

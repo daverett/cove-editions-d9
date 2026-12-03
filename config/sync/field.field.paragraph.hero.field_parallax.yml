@@ -10,7 +10,7 @@ field_name: field_parallax
 entity_type: paragraph
 bundle: hero
 label: Parallax
-description: ''
+description: 'The image stays still while the page scrolls.'
 required: false
 translatable: true
 default_value: {  }
