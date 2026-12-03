@@ -9,11 +9,14 @@
   ]
 %}
 <div{{ attributes.addClass(classes) }}>
-  {% if video %}
+  {% if content.field_video[0] %}
     <div class="container">
       <div class="cove-video__frame">
-        {{ video }}
+        {{ content.field_video }}
       </div>
     </div>
+  {% else %}
+    {# Prints nothing, but keeps the access cache tags of the media. #}
+    {{ content.field_video }}
   {% endif %}
 </div>

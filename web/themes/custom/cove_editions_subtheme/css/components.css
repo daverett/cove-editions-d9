@@ -212,9 +212,9 @@
   text-align: center;
 }
 
-.cove-grid--titled .cove-grid__media,
-.cove-grid--logo .cove-grid__media {
-  display: block;
+/* Keeps the link inline so only the image is clickable. */
+.cove-grid--titled .cove-grid__item,
+.cove-grid--logo .cove-grid__item {
   text-align: center;
 }
 
@@ -257,6 +257,7 @@
 }
 
 .cove-video__frame .field,
+.cove-video__frame .field__item,
 .cove-video__frame .media {
   height: 100%;
 }
