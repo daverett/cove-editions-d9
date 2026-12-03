@@ -17,6 +17,12 @@ settings:
     -
       value: search
       label: 'Search form'
+    -
+      value: editions_full
+      label: 'Editions list (full tiles)'
+    -
+      value: editions_teaser
+      label: 'Editions list (teaser tiles)'
   allowed_values_function: ''
 module: options
 locked: false

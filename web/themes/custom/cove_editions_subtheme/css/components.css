@@ -12,8 +12,8 @@
   padding-bottom: 80px;
 }
 
-/* Same gap before the footer as a standard page. */
-.field--name-field-components > .field__item:last-child > .cove-component:not(.cove-bg--white, .cove-bg--light, .cove-bg--teal, .cove-hero, .cove-accordion) {
+/* Same gap before the footer as a standard page. The editions view footer already sets its own gap. */
+.field--name-field-components > .field__item:last-child > .cove-component:not(.cove-bg--white, .cove-bg--light, .cove-bg--teal, .cove-hero, .cove-accordion, .cove-embed--editions-full, .cove-embed--editions-teaser) {
   padding-bottom: 30px;
 }
 

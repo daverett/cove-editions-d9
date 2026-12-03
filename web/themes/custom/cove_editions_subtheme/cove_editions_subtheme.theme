@@ -330,13 +330,21 @@ function cove_editions_subtheme_preprocess_paragraph__embed(array &$variables): 
   $plugin_id = match ($value) {
     'search' => 'search_form_block',
     'latest_editions' => 'views_block:frontpage_slider-latest_editions',
+    'editions_full' => 'views_block:editions_home-editions_full',
+    'editions_teaser' => 'views_block:editions_home-editions_teaser',
     default => NULL,
   };
   if ($plugin_id === NULL) {
     \Drupal::logger('cove_editions_subtheme')->warning('Unknown embed value "@value" on paragraph @id.', ['@value' => $value, '@id' => $paragraph->id()]);
     return;
   }
-  $block = \Drupal::service('plugin.manager.block')->createInstance($plugin_id, []);
+  $block_manager = \Drupal::service('plugin.manager.block');
+  // A renamed or deleted view display must not take the whole page down.
+  if (!$block_manager->hasDefinition($plugin_id)) {
+    \Drupal::logger('cove_editions_subtheme')->error('Embed block @plugin does not exist.', ['@plugin' => $plugin_id]);
+    return;
+  }
+  $block = $block_manager->createInstance($plugin_id, []);
   if (!$block instanceof BlockPluginInterface) {
     \Drupal::logger('cove_editions_subtheme')->error('Embed plugin @plugin is not a block.', ['@plugin' => $plugin_id]);
     return;
