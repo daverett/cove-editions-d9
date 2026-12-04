@@ -8,7 +8,6 @@
 %}
 {% set title = paragraph.field_title.value %}
 {% set new_tab = item_link and item_link.external and grid_style != 'card' %}
-{% set image = null %}
 {% if item_image %}
   {% set image %}<img class="cove-grid__image" src="{{ item_image.url }}" alt="{{ item_image.alt }}">{% endset %}
 {% endif %}
@@ -17,7 +16,7 @@
     <h2 class="cove-grid__heading">{{ title }}</h2>
   {% endif %}
 
-  {% if image %}
+  {% if item_image %}
     {% if item_link and grid_style != 'card' %}
       <a class="cove-grid__media" href="{{ item_link.url }}"{% if new_tab %} target="_blank" rel="noopener"{% endif %}>{{ image }}</a>
     {% else %}

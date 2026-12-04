@@ -37,7 +37,7 @@ final class DxprPagesCommands extends DrushCommands {
   #[CLI\Command(name: 'cove:dxpr-pages')]
   #[CLI\Option(name: 'dry-run', description: 'Run the whole migration in a transaction that is rolled back.')]
   #[CLI\Option(name: 'rollback', description: 'Put the DXPR pages back and delete the landing pages.')]
-  #[CLI\Option(name: 'force', description: 'With --rollback, delete landing pages even if they were edited.')]
+  #[CLI\Option(name: 'force', description: 'With --rollback, roll back even if landing pages were edited or deleted.')]
   #[CLI\Usage(name: 'drush cove:dxpr-pages --dry-run', description: 'Check that the pages can be migrated, write nothing.')]
   #[CLI\Usage(name: 'drush cove:dxpr-pages', description: 'Migrate the pages and switch the site to them. Back up the database first (drush sql:dump).')]
   #[CLI\Usage(name: 'drush cove:dxpr-pages --rollback', description: 'Undo the migration.')]

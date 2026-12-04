@@ -5,7 +5,7 @@
     'paragraph--type--' ~ paragraph.bundle|clean_class,
     not paragraph.isPublished() ? 'paragraph--unpublished',
     'cove-component',
-    paragraph.field_background.value ? 'cove-bg--' ~ paragraph.field_background.value,
+    paragraph.field_background.value ? 'cove-bg--' ~ paragraph.field_background.value|clean_class,
     paragraph.field_alignment.value == 'center' ? 'text-center',
   ]
 %}

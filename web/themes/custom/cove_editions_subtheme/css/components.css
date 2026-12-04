@@ -1,6 +1,5 @@
-/* Styles for the Paragraphs landing page components and the site footer. */
 
-/* Same as the theme settings rule for DXPR pages: components handle their own spacing. */
+/* Components handle their own spacing. */
 .page-node-type-landing-page .main-container section {
   margin-bottom: 0;
 }
@@ -12,12 +11,11 @@
   padding-bottom: 80px;
 }
 
-/* Same gap before the footer as a standard page. The editions view footer already sets its own gap. */
+/* Gap before the footer; excluded components set their own. */
 .field--name-field-components > .field__item:last-child > .cove-component:not(.cove-bg--white, .cove-bg--light, .cove-bg--teal, .cove-hero, .cove-accordion, .cove-embed--editions-full, .cove-embed--editions-teaser) {
   padding-bottom: 30px;
 }
 
-/* Off-white taken from the DXPR home page sections. */
 .cove-bg--white {
   background-color: #fffffe;
 }
@@ -36,7 +34,7 @@
   padding-bottom: 0;
 }
 
-/* A margin, so the last paragraph margin collapses into the gap. */
+/* Margin, not padding, so the last paragraph margin collapses into it. */
 .field__item:has(> .cove-bg--white):has(+ .field__item > .cove-bg--white) > .cove-bg--white > .container,
 .field__item:has(> .cove-bg--light):has(+ .field__item > .cove-bg--light) > .cove-bg--light > .container,
 .field__item:has(> .cove-bg--teal):has(+ .field__item > .cove-bg--teal) > .cove-bg--teal > .container {
@@ -47,7 +45,7 @@
   background-color: #e3e1df;
 }
 
-/* The theme colors headings and link hovers through these variables. */
+/* The theme reads heading colors from these variables. */
 .cove-bg--teal,
 .cove-carousel {
   color: #e3e1df;
@@ -90,7 +88,6 @@
   background-color: rgba(102, 137, 161, 0.816);
   color: #fff;
   text-align: center;
-  /* Plays on page load, not when the box scrolls into view. */
   animation: cove-fade-in 1s both;
 }
 
@@ -99,8 +96,7 @@
   color: #fff;
 }
 
-/* Size on the span, as in the DXPR markup: the H2 keeps the theme size, so its
-   letter spacing (0.05em of that size) is the same as on the old pages. */
+/* Size on the span: the h2 keeps the theme size, so letter-spacing matches. */
 .cove-hero__title > span,
 .cove-embed__title > span {
   font-size: 36px;
@@ -148,7 +144,7 @@
   overflow-wrap: anywhere;
 }
 
-/* Logos stay on two columns on small screens, as in the DXPR layout. */
+/* Logos stay on two columns on mobile. */
 .cove-grid--logo.cove-grid--cols-2 .cove-grid__col {
   flex-basis: 50%;
   max-width: 50%;
@@ -197,7 +193,6 @@
   color: #f3f2ee;
 }
 
-/* Gives the button the height of the original DXPR one. */
 .cove-button__label {
   display: block;
   margin-bottom: 10px;
@@ -212,7 +207,6 @@
   text-align: center;
 }
 
-/* Keeps the link inline so only the image is clickable. */
 .cove-grid--titled .cove-grid__item,
 .cove-grid--logo .cove-grid__item {
   text-align: center;
@@ -227,13 +221,12 @@
   max-width: 100%;
 }
 
-/* A lone last logo is centred, as in the DXPR layout. */
+/* Centres a lone last logo. */
 .cove-grid--logo.cove-grid--cols-2 .cove-grid__col:last-child:nth-child(odd) {
   margin-right: auto;
   margin-left: auto;
 }
 
-/* Logo rows overlap slightly, as in the DXPR layout. */
 .cove-grid--logo .cove-grid__col {
   margin-bottom: -30px;
 }
@@ -250,7 +243,6 @@
   text-align: center;
 }
 
-/* 16:9 full width frame, as the DXPR video element. */
 .cove-video__frame {
   margin-bottom: 20px;
   aspect-ratio: 16 / 9;
@@ -272,7 +264,7 @@
   text-align: center;
 }
 
-/* Gap of one empty text line under the title (line height and paragraph margins). */
+/* One empty line under the title. */
 .cove-embed__header + .search-block-form {
   margin-top: calc(1.6em + 20px);
 }
@@ -285,7 +277,6 @@
   padding: 0 15px 30px;
 }
 
-/* Same as a lead paragraph, at every screen size. */
 .cove-embed__intro {
   font-weight: 300;
   text-align: center;
@@ -360,7 +351,7 @@
   transform: translateY(-50%) rotate(180deg);
 }
 
-/* Chevron drawn with two bars that open up on hover. */
+/* Chevron made of two bars. */
 .cove-carousel__nav::before,
 .cove-carousel__nav::after {
   content: "";
@@ -403,7 +394,7 @@
   padding-top: 60px;
 }
 
-/* Full width outline button; the bottom padding stands for the paragraph margin of the old markup. */
+/* Bottom padding replaces the old paragraph margin. */
 .cove-footer__button {
   display: block;
   width: 100%;
@@ -422,7 +413,6 @@
   color: #e3e1df;
 }
 
-/* Typed text color of the footer form fields, as in the DXPR footer. */
 .cove-footer .form-control {
   color: #212529;
 }

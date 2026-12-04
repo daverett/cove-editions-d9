@@ -12,6 +12,8 @@ use Drupal\block\Entity\Block;
 use Drupal\Core\Block\BlockPluginInterface;
 use Drupal\Core\Cache\CacheableMetadata;
 use Drupal\file\FileInterface;
+use Drupal\image\Plugin\Field\FieldType\ImageItem;
+use Drupal\link\LinkItemInterface;
 use Drupal\media\MediaInterface;
 use Drupal\paragraphs\ParagraphInterface;
 
@@ -114,8 +116,7 @@ function cove_editions_subtheme_preprocess_block(&$variables) {
  * Implements hook_theme_suggestions_block_alter().
  */
 function cove_editions_subtheme_theme_suggestions_block_alter(array &$suggestions, array $variables): void {
-  // Footer blocks are the footer row columns. Blocks placed outside the block
-  // layout (Layout Builder) have no #id.
+  // Layout Builder blocks have no #id.
   $block_id = $variables['elements']['#id'] ?? NULL;
   if (!is_string($block_id)) {
     return;
@@ -239,27 +240,29 @@ function _cove_editions_subtheme_paragraph_image(ParagraphInterface $paragraph, 
   if (!$media instanceof MediaInterface) {
     return NULL;
   }
+  $access = $media->access('view', NULL, TRUE);
   $cacheability->addCacheableDependency($media);
-  // Anonymous users lack "view media", so only the published status is checked.
-  if (!$media->isPublished() || !$media->hasField('field_media_image') || $media->get('field_media_image')->isEmpty()) {
+  $cacheability->addCacheableDependency($access);
+  if (!$access->isAllowed() || !$media->hasField('field_media_image') || $media->get('field_media_image')->isEmpty()) {
     return NULL;
   }
   $item = $media->get('field_media_image')->first();
-  $file = $item?->entity;
+  if (!$item instanceof ImageItem) {
+    return NULL;
+  }
+  $file = $item->entity;
   if (!$file instanceof FileInterface) {
     return NULL;
   }
   $cacheability->addCacheableDependency($file);
   return [
     'url' => \Drupal::service('file_url_generator')->generateString($file->getFileUri()),
-    'alt' => (string) ($item->alt ?? ''),
+    'alt' => (string) $item->get('alt')->getValue(),
   ];
 }
 
 /**
  * Implements hook_preprocess_paragraph__hero().
- *
- * The image is a CSS background, so its URL and cache tags are added here.
  */
 function cove_editions_subtheme_preprocess_paragraph__hero(array &$variables): void {
   $variables['hero_image_url'] = NULL;
@@ -269,18 +272,23 @@ function cove_editions_subtheme_preprocess_paragraph__hero(array &$variables): v
   }
   $cacheability = new CacheableMetadata();
   $image = _cove_editions_subtheme_paragraph_image($paragraph, $cacheability);
-  $variables['hero_image_url'] = $image['url'] ?? NULL;
+  if ($image !== NULL) {
+    $variables['hero_image_url'] = $image['url'];
+  }
   $cacheability->applyTo($variables);
 }
 
 /**
- * Grid layout of each list component, which all share the grid templates.
+ * Returns the grid style of a list paragraph bundle.
  */
-const COVE_GRID_STYLES = [
-  'grid' => 'card',
-  'title_image_list' => 'titled',
-  'logo_list' => 'logo',
-];
+function _cove_editions_subtheme_grid_style(string $bundle): ?string {
+  return match ($bundle) {
+    'grid' => 'card',
+    'title_image_list' => 'titled',
+    'logo_list' => 'logo',
+    default => NULL,
+  };
+}
 
 /**
  * Implements hook_theme_suggestions_HOOK_alter() for paragraph templates.
@@ -291,7 +299,7 @@ function cove_editions_subtheme_theme_suggestions_paragraph_alter(array &$sugges
     return;
   }
   $bundle = $paragraph->bundle();
-  if (isset(COVE_GRID_STYLES[$bundle]) && $bundle !== 'grid') {
+  if (in_array($bundle, ['title_image_list', 'logo_list'], TRUE)) {
     $suggestions[] = 'paragraph__grid';
   }
   if (in_array($bundle, ['title_image_item', 'logo_item'], TRUE)) {
@@ -304,7 +312,12 @@ function cove_editions_subtheme_theme_suggestions_paragraph_alter(array &$sugges
  */
 function cove_editions_subtheme_theme_suggestions_field_alter(array &$suggestions, array $variables): void {
   $element = $variables['element'];
-  if (($element['#entity_type'] ?? NULL) === 'paragraph' && ($element['#field_name'] ?? NULL) === 'field_items' && in_array($element['#bundle'] ?? NULL, ['title_image_list', 'logo_list'], TRUE)) {
+  if (!isset($element['#entity_type'], $element['#field_name'], $element['#bundle'])) {
+    return;
+  }
+  if ($element['#entity_type'] === 'paragraph'
+    && $element['#field_name'] === 'field_items'
+    && in_array($element['#bundle'], ['title_image_list', 'logo_list'], TRUE)) {
     $suggestions[] = 'field__paragraph__field_items__grid';
   }
 }
@@ -319,8 +332,12 @@ function cove_editions_subtheme_preprocess_paragraph__grid(array &$variables): v
   if (!$paragraph instanceof ParagraphInterface) {
     return;
   }
-  $variables['grid_style'] = COVE_GRID_STYLES[$paragraph->bundle()] ?? 'card';
-  if ($variables['grid_style'] === 'titled') {
+  $style = _cove_editions_subtheme_grid_style($paragraph->bundle());
+  if ($style === NULL) {
+    return;
+  }
+  $variables['grid_style'] = $style;
+  if ($style === 'titled') {
     $variables['grid_columns'] = 1;
   }
   elseif ($paragraph->hasField('field_columns') && !$paragraph->get('field_columns')->isEmpty()) {
@@ -330,8 +347,6 @@ function cove_editions_subtheme_preprocess_paragraph__grid(array &$variables): v
 
 /**
  * Implements hook_preprocess_paragraph__grid_item().
- *
- * The layout depends on the style of the parent grid.
  */
 function cove_editions_subtheme_preprocess_paragraph__grid_item(array &$variables): void {
   $variables['grid_style'] = 'card';
@@ -345,11 +360,18 @@ function cove_editions_subtheme_preprocess_paragraph__grid_item(array &$variable
   $parent = $paragraph->getParentEntity();
   if ($parent instanceof ParagraphInterface) {
     $cacheability->addCacheableDependency($parent);
-    $variables['grid_style'] = COVE_GRID_STYLES[$parent->bundle()] ?? 'card';
+    $style = _cove_editions_subtheme_grid_style($parent->bundle());
+    if ($style !== NULL) {
+      $variables['grid_style'] = $style;
+    }
   }
   $variables['item_image'] = _cove_editions_subtheme_paragraph_image($paragraph, $cacheability);
   if ($paragraph->hasField('field_link') && !$paragraph->get('field_link')->isEmpty()) {
     $link = $paragraph->get('field_link')->first();
+    if (!$link instanceof LinkItemInterface) {
+      $cacheability->applyTo($variables);
+      return;
+    }
     $url = $link->getUrl();
     if ($url->isRouted() && in_array($url->getRouteName(), ['<nolink>', '<none>'], TRUE)) {
       $cacheability->applyTo($variables);
@@ -359,7 +381,7 @@ function cove_editions_subtheme_preprocess_paragraph__grid_item(array &$variable
     $cacheability->addCacheableDependency($generated);
     $variables['item_link'] = [
       'url' => $generated->getGeneratedUrl(),
-      'title' => (string) $link->title,
+      'title' => (string) $link->get('title')->getValue(),
       'external' => $url->isExternal(),
     ];
   }
@@ -407,11 +429,10 @@ function cove_editions_subtheme_preprocess_paragraph__embed(array &$variables): 
   $cacheability = CacheableMetadata::createFromObject($access);
   if ($access->isAllowed()) {
     $build = $block->build();
-    // Keeps the block cache tags when it is empty, so the section comes back
+    // Empty blocks still bubble their cache metadata, so the section comes back
     // with new content.
     $cacheability->addCacheableDependency($block);
     $cacheability->addCacheableDependency(CacheableMetadata::createFromRenderArray($build));
-    // An empty block still returns its cache metadata.
     if (array_diff_key($build, ['#cache' => TRUE]) !== []) {
       $variables['embed'] = $build;
     }

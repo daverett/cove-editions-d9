@@ -1,14 +1,12 @@
 /**
  * @file
- * Starts the Bootstrap carousels, including those added after page load.
- *
- * Arrow clicks slide faster than autoplay, through the is-quick class.
+ * Starts the carousels; arrow clicks slide faster (is-quick).
  */
 ((Drupal, once, bootstrap) => {
   Drupal.behaviors.coveCarousel = {
     attach(context) {
       once('cove-carousel', '.cove-carousel', context).forEach((element) => {
-        // Pointerdown comes before click, so the class is set before the slide starts.
+        // pointerdown fires before click, so the class is set before the slide.
         element.addEventListener('pointerdown', (event) => {
           if (!event.target.closest('[data-bs-slide]')) {
             return;

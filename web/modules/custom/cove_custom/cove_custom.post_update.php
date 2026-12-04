@@ -24,7 +24,6 @@ function cove_custom_post_update_main_footer_body(): string {
     . '<p><a href="/content/how" class="btn btn-outline-light cove-footer__button" role="button">Visit our \'How To\' page</a></p>',
     'format' => 'full_html',
   ]);
-  // Keeps the previous body recoverable.
   $block->setNewRevision(TRUE);
   $block->setRevisionLogMessage('COVE-98 Footer text and button replace the DXPR footer.');
   $block->save();

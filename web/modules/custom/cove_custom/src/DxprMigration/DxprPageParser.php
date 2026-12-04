@@ -17,7 +17,7 @@ final class DxprPageParser {
   private const WRAPPERS = ['az_section', 'az_row', 'az_column'];
 
   /**
-   * Pages to migrate, keyed by old node id; uuid is the new landing page.
+   * Pages to migrate: old nid => page key and new landing page uuid.
    */
   public const PAGES = [
     18405 => ['key' => 'home', 'uuid' => '6f2b8c1e-4d3a-4b7e-9c51-0a8e2f6d1b01'],
@@ -131,12 +131,13 @@ final class DxprPageParser {
     foreach (self::elements($this->xpath, './/*[starts-with(@data-azb, "az_view-frontpage_slider-")]', $latest) as $view) {
       $this->consume($view);
     }
+    $intro_html = $this->paragraphsAsPlainHtml($intro);
     $components[] = [
       'type' => 'embed',
       'embed' => 'latest_editions',
       'background' => 'light',
       'title' => $this->headingText($intro),
-      'intro' => $this->paragraphsAsPlainHtml($intro),
+      'intro' => $intro_html === '' ? NULL : $intro_html,
     ];
 
     $this->assertSignature('home search', $search, '/^az_text,az_block-search_form_block$/');
@@ -146,7 +147,7 @@ final class DxprPageParser {
       'embed' => 'search',
       'background' => 'teal',
       'title' => $this->headingText($this->only($search, 'az_text')),
-      'intro' => '',
+      'intro' => NULL,
     ];
     return $components;
   }
@@ -164,7 +165,7 @@ final class DxprPageParser {
     $this->assertSectionCount('editions', $sections, 1);
     $this->assertSignature('editions', $sections[0], '/^az_view-editions_home-page_1$/');
     $this->consume($this->only($sections[0], 'az_view-editions_home-page_1'));
-    return [['type' => 'embed', 'embed' => 'editions_teaser', 'background' => NULL, 'title' => '', 'intro' => '']];
+    return [['type' => 'embed', 'embed' => 'editions_teaser', 'background' => NULL, 'title' => NULL, 'intro' => NULL]];
   }
 
   /**
@@ -218,7 +219,7 @@ final class DxprPageParser {
           'link' => ['uri' => $this->linkUri($images[$index]->getAttribute('data-azat-link'))],
         ];
       }
-      $components[] = ['type' => 'title_image_list', 'background' => NULL, 'items' => $items];
+      $components[] = ['type' => 'title_image_list', 'columns' => NULL, 'background' => NULL, 'items' => $items];
     }
     return $components;
   }
@@ -239,6 +240,7 @@ final class DxprPageParser {
     foreach ($this->children($sections[0], 'az_image') as $image) {
       $uri = $this->linkUri($image->getAttribute('data-azat-link'));
       $items[] = [
+        'title' => NULL,
         'image' => $this->imageFromElement($image, $this->hostLabel($uri)),
         'link' => ['uri' => $uri],
       ];
@@ -507,11 +509,9 @@ final class DxprPageParser {
   }
 
   /**
-   * Keeps the image size in the style, so full_html does not link the image.
+   * Moves width/height to the style so full_html does not link the image.
    *
-   * Relies on filter_image_link_to_source running before filter_image_resize
-   * in full_html (same weight, sorted by id), the latter puts the attributes
-   * back.
+   * Relies on filter_image_link_to_source running before filter_image_resize.
    */
   private function sizeAttributesToStyle(\DOMElement $image): void {
     $style = trim($image->getAttribute('style'));

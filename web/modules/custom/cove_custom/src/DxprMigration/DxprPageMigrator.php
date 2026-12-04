@@ -19,11 +19,9 @@ use Drupal\paragraphs\ParagraphInterface;
 use Drupal\pathauto\PathautoState;
 
 /**
- * Rebuilds the DXPR pages as landing pages and switches the site to them.
+ * Rebuilds the DXPR pages as landing pages in one transaction.
  *
- * All writes happen in one transaction, so the site is never half migrated,
- * except the remote video media: it is created before (oEmbed fetch) and
- * reused by the next run.
+ * Remote video media are created before it (oEmbed fetch) and reused later.
  */
 final class DxprPageMigrator {
 
@@ -108,8 +106,6 @@ final class DxprPageMigrator {
         $report[] = "Image media to create for: $uri";
       }
     }
-    // Saving a remote video fetches YouTube, so it happens before the
-    // transaction and never in a dry run.
     $this->dryRun = $dry_run;
     $this->videos = [];
     foreach ($this->collectVideoUrls($plan) as $url) {
@@ -161,18 +157,17 @@ final class DxprPageMigrator {
   /**
    * Puts the old DXPR pages back and deletes the landing pages.
    *
-   * Media and files created by the migration are kept, the next run reuses
-   * them.
+   * Media and files are kept for the next run.
    *
    * @param bool $force
-   *   Deletes the landing pages even if they were edited after the migration.
+   *   Rolls back even if landing pages were edited or deleted since.
    *
    * @return string[]
    *   Report lines.
    *
    * @throws \Drupal\cove_custom\DxprMigration\DxprMigrationException
-   *   When the record is invalid, a page was edited without --force, or an
-   *   old page is gone.
+   *   When the record is invalid, a page was edited or deleted without
+   *   --force, or an old page is gone.
    */
   public function rollback(bool $force = FALSE): array {
     $record = $this->state->get(self::STATE_KEY);
@@ -184,7 +179,9 @@ final class DxprPageMigrator {
     $edited = [];
     foreach ($record['nodes'] as $old_nid => $new_nid) {
       $new = $node_storage->load($new_nid);
+      // A deleted page also took its aliases and menu links with it.
       if (!$new instanceof NodeInterface) {
+        $edited[] = $new_nid;
         continue;
       }
       // The changed time also catches edits saved without a new revision.
@@ -193,7 +190,7 @@ final class DxprPageMigrator {
       }
     }
     if ($edited !== [] && !$force) {
-      throw new DxprMigrationException('Landing pages edited since the migration: ' . implode(', ', $edited) . '. Their changes would be lost, use --force to roll back anyway.');
+      throw new DxprMigrationException('Landing pages edited or deleted since the migration: ' . implode(', ', $edited) . '. Their changes would be lost, use --force to roll back anyway.');
     }
 
     $report = [];
@@ -366,15 +363,14 @@ final class DxprPageMigrator {
         if ($video === NULL && !$this->dryRun) {
           throw new DxprMigrationException("No media for video {$spec['url']}.");
         }
-        // NULL only in a dry run, where the video media is not created.
         $values['field_video'] = $video?->id();
         break;
 
       case 'embed':
         $values += [
           'field_embed' => $spec['embed'],
-          'field_title' => $spec['title'] ?: NULL,
-          'field_text' => $spec['intro'] !== '' ? ['value' => $spec['intro'], 'format' => 'full_html'] : NULL,
+          'field_title' => $spec['title'],
+          'field_text' => $spec['intro'] === NULL ? NULL : ['value' => $spec['intro'], 'format' => 'full_html'],
           'field_background' => $spec['background'],
         ];
         break;
@@ -385,7 +381,7 @@ final class DxprPageMigrator {
           $items[] = $this->saveParagraph([
             'type' => 'grid_item',
             'field_title' => $item['title'],
-            'field_text' => isset($item['text']) ? ['value' => $item['text'], 'format' => 'full_html'] : NULL,
+            'field_text' => $item['text'] === '' ? NULL : ['value' => $item['text'], 'format' => 'full_html'],
             'field_media' => $this->mediaFor($item['image'])->id(),
             'field_link' => $item['link'],
           ]);
@@ -404,13 +400,13 @@ final class DxprPageMigrator {
         foreach ($spec['items'] as $item) {
           $items[] = $this->saveParagraph([
             'type' => $item_type,
-            'field_title' => $item['title'] ?? NULL,
+            'field_title' => $item['title'],
             'field_media' => $this->mediaFor($item['image'])->id(),
             'field_link' => $item['link'],
           ]);
         }
         $values += [
-          'field_columns' => $spec['columns'] ?? NULL,
+          'field_columns' => $spec['columns'],
           'field_background' => $spec['background'],
           'field_items' => $this->references($items),
         ];
@@ -554,8 +550,6 @@ final class DxprPageMigrator {
 
   /**
    * Returns a published image media with an alt text using a file, if any.
-   *
-   * An unpublished media would show nothing to anonymous visitors.
    */
   private function findPublishedMedia(FileInterface $file): ?MediaInterface {
     $media = $this->entityTypeManager->getStorage('media')->loadByProperties([
@@ -591,7 +585,10 @@ final class DxprPageMigrator {
         if (isset($component['image'])) {
           $uris[] = $component['image']['uri'];
         }
-        foreach ($component['items'] ?? [] as $item) {
+        if (!isset($component['items'])) {
+          continue;
+        }
+        foreach ($component['items'] as $item) {
           if (isset($item['image'])) {
             $uris[] = $item['image']['uri'];
           }

@@ -7,12 +7,12 @@ namespace Drupal\cove_custom\Entity;
 use Drupal\paragraphs\Entity\Paragraph;
 
 /**
- * Summary shows the question because Paragraphs omits long plain text fields.
+ * Accordion item bundle class: the summary shows the question.
  */
 final class AccordionItem extends Paragraph {
 
   /**
-   * {@inheritdoc}
+   * Shows the question as the summary.
    *
    * @param array<string, mixed> $options
    *   Summary options, see the parent method.
