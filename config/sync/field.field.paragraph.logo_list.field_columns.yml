@@ -12,7 +12,7 @@ field_name: field_columns
 entity_type: paragraph
 bundle: logo_list
 label: Columns
-description: 'Logos per row on desktop.'
+description: 'Logos per row on a computer. An incomplete last row is centred. Two per row on a phone.'
 required: true
 translatable: true
 default_value: {  }

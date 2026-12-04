@@ -12,7 +12,7 @@ field_name: field_columns
 entity_type: paragraph
 bundle: grid
 label: Columns
-description: 'Items per row on desktop.'
+description: 'Cards per row on a computer. Extra cards go to the next row. One per row on a phone.'
 required: true
 translatable: true
 default_value:
