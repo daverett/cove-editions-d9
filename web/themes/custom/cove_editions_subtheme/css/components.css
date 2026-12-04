@@ -144,10 +144,18 @@
   overflow-wrap: anywhere;
 }
 
+.cove-component .text-formatted {
+  overflow-wrap: break-word;
+}
+
 /* Logos stay on two columns on mobile. */
-.cove-grid--logo.cove-grid--cols-2 .cove-grid__col {
-  flex-basis: 50%;
-  max-width: 50%;
+@media (max-width: 767.98px) {
+  .cove-grid--logo.cove-grid--cols-2 .cove-grid__col,
+  .cove-grid--logo.cove-grid--cols-3 .cove-grid__col,
+  .cove-grid--logo.cove-grid--cols-4 .cove-grid__col {
+    flex-basis: 50%;
+    max-width: 50%;
+  }
 }
 
 @media (min-width: 768px) {
@@ -221,10 +229,9 @@
   max-width: 100%;
 }
 
-/* Centres a lone last logo. */
-.cove-grid--logo.cove-grid--cols-2 .cove-grid__col:last-child:nth-child(odd) {
-  margin-right: auto;
-  margin-left: auto;
+/* Centres the logos of an incomplete last row. */
+.cove-grid--logo .cove-grid__items {
+  justify-content: center;
 }
 
 .cove-grid--logo .cove-grid__col {

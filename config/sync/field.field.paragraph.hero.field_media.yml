@@ -11,8 +11,8 @@ field_name: field_media
 entity_type: paragraph
 bundle: hero
 label: Image
-description: 'Background image.'
-required: true
+description: 'Background image. Without one, the text box shows on the page background.'
+required: false
 translatable: true
 default_value: {  }
 default_value_callback: ''
