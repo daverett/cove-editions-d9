@@ -12,8 +12,6 @@ dependencies:
     - field.field.user.user.field_firstname
     - field.field.user.user.field_group_memberships
     - field.field.user.user.field_home_page
-    - field.field.user.user.field_migrate_example_favbeers
-    - field.field.user.user.field_migrate_example_gender
     - field.field.user.user.field_profile_picture
     - field.field.user.user.field_special_roles
     - field.field.user.user.field_surname
@@ -852,7 +850,5 @@ hidden:
   feeds_item: true
   field_firstname: true
   field_group_memberships: true
-  field_migrate_example_favbeers: true
-  field_migrate_example_gender: true
   field_surname: true
   realname: true

@@ -52,3 +52,16 @@ input[type="submit"]:focus {
 .dxpr-theme-header .dxpr-theme-main-menu .dropdown-menu {
     position: absolute;
 }
+
+/* dxpr_theme templates still use the Bootstrap 4 .sr-only class; its CSS came with DXPR Builder, removed in COVE-80. */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
