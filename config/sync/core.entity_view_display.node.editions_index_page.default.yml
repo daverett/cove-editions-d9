@@ -344,7 +344,7 @@ third_party_settings:
               provider: views
               context_mapping: {  }
               views_label: ''
-              items_per_page: none
+              items_per_page: null
             weight: 3
             additional:
               bootstrap_styles:
@@ -442,7 +442,7 @@ third_party_settings:
               provider: views
               context_mapping: {  }
               views_label: ''
-              items_per_page: none
+              items_per_page: null
             weight: 2
             additional:
               bootstrap_styles:
@@ -540,7 +540,7 @@ third_party_settings:
               provider: views
               context_mapping: {  }
               views_label: ''
-              items_per_page: none
+              items_per_page: null
             weight: 4
             additional:
               bootstrap_styles:
@@ -1076,8 +1076,8 @@ third_party_settings:
               label: Divider
               label_display: '0'
               provider: layout_builder
-              view_mode: full
               context_mapping: {  }
+              view_mode: full
               block_id: 21
               block_revision_id: 40
               block_serialized: null

@@ -284,7 +284,7 @@ third_party_settings:
               provider: views
               context_mapping: {  }
               views_label: ''
-              items_per_page: none
+              items_per_page: null
             weight: 2
             additional: {  }
           4cecd04a-3596-48bb-82c5-0c28307e8faf:
@@ -652,8 +652,8 @@ third_party_settings:
               label: Divider
               label_display: '0'
               provider: layout_builder
-              view_mode: full
               context_mapping: {  }
+              view_mode: full
               block_id: 17
               block_revision_id: 31
               block_serialized: null

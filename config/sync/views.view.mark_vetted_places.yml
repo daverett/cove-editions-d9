@@ -397,11 +397,11 @@ display:
           bef:
             general:
               autosubmit: null
+              auto_submit_sort_only: false
+              autosubmit_breakpoint: ''
+              autosubmit_textfield_minimum_length: 3
               autosubmit_hide: null
               secondary_open: null
-              autosubmit_textfield_minimum_length: 3
-              autosubmit_breakpoint: ''
-              auto_submit_sort_only: false
             filter: {  }
       access:
         type: perm
@@ -662,6 +662,7 @@ display:
           summary: ''
           empty_table: false
           caption: ''
+          class: ''
           row_class_special: 1
       row:
         type: fields
