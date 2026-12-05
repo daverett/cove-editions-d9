@@ -1,0 +1,15 @@
+uuid: 5f364d4e-67f7-4009-a26d-8a46be9bef0b
+langcode: en
+status: true
+dependencies: {  }
+name: cove_inline_160
+label: 'Inline image, 160 wide'
+effects:
+  7a77224c-72e9-4f04-a2ec-575ed3d1a36c:
+    uuid: 7a77224c-72e9-4f04-a2ec-575ed3d1a36c
+    id: image_scale
+    weight: 1
+    data:
+      width: 160
+      height: null
+      upscale: false
