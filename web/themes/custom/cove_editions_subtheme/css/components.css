@@ -1,6 +1,6 @@
 
-/* Components handle their own spacing. */
-.page-node-type-landing-page .main-container section {
+/* Components handle their own spacing. Both body classes beat the dxpr_theme 6 section margin. */
+.html.page-node-type-landing-page .main-container section {
   margin-bottom: 0;
 }
 
@@ -410,12 +410,19 @@
   line-height: 25.6px;
 }
 
-.cove-footer p:has(> .cove-footer__button) {
+/* The .html prefix beats the dxpr_theme 6 .html p:last-child margin. */
+.html .cove-footer p:has(> .cove-footer__button) {
   margin-bottom: 0;
 }
 
-.cove-footer .cove-footer__button:hover,
-.cove-footer .cove-footer__button:focus {
+/* dxpr_theme 6 turned .btn-outline-light grey: keep the off-white of the footer. */
+.html .cove-footer .cove-footer__button {
+  border-color: #f3f2ee;
+  color: #f3f2ee;
+}
+
+.html .cove-footer .cove-footer__button:hover,
+.html .cove-footer .cove-footer__button:focus {
   background-color: #7a7066;
   color: #e3e1df;
 }

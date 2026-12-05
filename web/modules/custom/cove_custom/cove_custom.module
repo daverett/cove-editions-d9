@@ -7,6 +7,7 @@
 
 declare(strict_types=1);
 
+use Drupal\Core\Field\FieldItemListInterface;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\cove_custom\Entity\AccordionItem;
 use Drupal\file\FileInterface;
@@ -195,5 +196,51 @@ function _cove_custom_resolve_exhibit_from_request(): ?int {
 function cove_custom_entity_bundle_info_alter(array &$bundles): void {
   if (isset($bundles['paragraph']['accordion_item'])) {
     $bundles['paragraph']['accordion_item']['class'] = AccordionItem::class;
+  }
+}
+
+/**
+ * Implements hook_library_info_alter().
+ *
+ * Loads the jQuery 4 compatibility helpers right after jQuery itself, so the
+ * contrib libraries that still call removed helpers keep working on Drupal 11.
+ */
+function cove_custom_library_info_alter(array &$libraries, string $extension): void {
+  if ($extension !== 'core' || !isset($libraries['jquery']['js'])) {
+    return;
+  }
+  $path = '/' . \Drupal::service('extension.list.module')->getPath('cove_custom') . '/js/jquery4-compat.js';
+  // jQuery itself has weight -20 in core.libraries.yml.
+  $libraries['jquery']['js'][$path] = ['weight' => -19.9];
+}
+
+/**
+ * Implements hook_field_widget_single_element_WIDGET_TYPE_form_alter().
+ *
+ * The og 2.x module dropped the og_complex widget (og_update_10001 swapped
+ * it for the core autocomplete), so "Part of Group" listed every group. Like
+ * og_complex did, run the autocomplete through og's selection handler: it only
+ * offers the groups the user can post in (all of them for "administer organic
+ * groups"). The field keeps its own handler, so saving is validated as before.
+ */
+function cove_custom_field_widget_single_element_entity_reference_autocomplete_form_alter(array &$element, FormStateInterface $form_state, array $context): void {
+  $items = $context['items'] ?? NULL;
+  if (!$items instanceof FieldItemListInterface
+    || $items->getFieldDefinition()->getType() !== 'og_standard_reference'
+    || !isset($element['target_id'])) {
+    return;
+  }
+
+  $entity = $items->getEntity();
+  $element['target_id']['#selection_handler'] = 'og:default';
+
+  if ($entity->isNew()) {
+    // og's handler needs the content entity to check group access, and core
+    // only passes it once the entity is saved. The unsaved entity covers a
+    // title typed without "(id)" on submit. On entity forms og already adds
+    // entity_type and bundle to the autocomplete URL; bundle is set here for
+    // other forms, where core only adds entity_type.
+    $element['target_id']['#selection_settings']['entity'] = $entity;
+    $element['target_id']['#autocomplete_query_parameters']['bundle'] = $entity->bundle();
   }
 }

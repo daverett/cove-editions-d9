@@ -8,7 +8,15 @@ plugin: generic
 settings:
   client_id: 8yK0G9lb1qWPZP522CLBa2PTw52qvr
   client_secret: lE05FGe0SgrO5rDbtFNehXh6ROcTeH
+  provider_slug: ''
   iss_allowed_domains: ''
+  prompt:
+    - login
+  verify_id_token: warn
+  issuer: ''
+  jwks_uri: ''
+  id_token_signing_algorithms:
+    - RS256
   issuer_url: ''
   authorization_endpoint: 'https://cove.navsa.org/oauth/authorize'
   token_endpoint: 'https://cove.navsa.org/oauth/token'

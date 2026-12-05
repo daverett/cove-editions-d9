@@ -128,3 +128,23 @@ function _cove_custom_remove_people_view_dxpr_field(): void {
     $view->save();
   }
 }
+
+/**
+ * Puts back the uuid of the webform_default text format.
+ *
+ * The webform_update_8644() update rewrites the format from the module file,
+ * which has no uuid. Without this, the config import would see another format
+ * and delete and recreate it. Post updates run after all hook_update_N().
+ */
+function cove_custom_post_update_webform_default_format_uuid(): string {
+  $uuid = '9458b2d4-d1a1-4ed8-ab73-4969086ef68e';
+  $config = \Drupal::configFactory()->getEditable('filter.format.webform_default');
+  if ($config->isNew()) {
+    throw new \RuntimeException('The webform_default text format is missing.');
+  }
+  if ($config->get('uuid') === $uuid) {
+    return 'The webform_default format uuid is already right.';
+  }
+  $config->set('uuid', $uuid)->save(TRUE);
+  return 'The webform_default format uuid is restored.';
+}
