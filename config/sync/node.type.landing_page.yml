@@ -1,0 +1,11 @@
+uuid: fe814db9-72e1-45c0-bd79-c8a0040fcb0c
+langcode: en
+status: true
+dependencies: {  }
+name: 'Landing page'
+type: landing_page
+description: 'Pages built with components (home, institutional pages, FAQ).'
+help: null
+new_revision: true
+preview_mode: 1
+display_submitted: false

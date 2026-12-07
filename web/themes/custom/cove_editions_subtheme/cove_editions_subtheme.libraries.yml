@@ -23,6 +23,19 @@ global-styling:
   css:
     theme:
       css/dxpr_theme_subtheme.css: {weight: 6}
+
+components:
+  css:
+    theme:
+      css/components.css: {}
+
+carousel:
+  js:
+    js/cove-carousel.js: {}
+  dependencies:
+    - bootstrap5/bootstrap5-js-latest
+    - core/drupal
+    - core/once
       
 bootstrap-3:
   css:

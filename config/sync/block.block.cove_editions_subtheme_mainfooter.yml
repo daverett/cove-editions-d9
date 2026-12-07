@@ -1,6 +1,6 @@
 uuid: 3976f864-2db9-4a06-8f1a-0732d6592a2f
 langcode: en
-status: false
+status: true
 dependencies:
   content:
     - 'block_content:basic:0dcffa8e-b45f-4c90-b0fb-9016ff6a0030'
@@ -11,7 +11,7 @@ dependencies:
 id: cove_editions_subtheme_mainfooter
 theme: cove_editions_subtheme
 region: footer
-weight: 0
+weight: -8
 provider: null
 plugin: 'block_content:0dcffa8e-b45f-4c90-b0fb-9016ff6a0030'
 settings:

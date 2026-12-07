@@ -1,0 +1,17 @@
+uuid: 6080c027-e254-4f8c-94b7-520d529f8db3
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.logo_item.field_link
+    - field.field.paragraph.logo_item.field_media
+    - paragraphs.paragraphs_type.logo_item
+id: paragraph.logo_item.default
+targetEntityType: paragraph
+bundle: logo_item
+mode: default
+content: {  }
+hidden:
+  breadcrumbs: true
+  field_link: true
+  field_media: true

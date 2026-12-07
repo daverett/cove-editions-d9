@@ -1,0 +1,31 @@
+{{ attach_library('cove_editions_subtheme/components') }}
+{% set embed_type = paragraph.field_embed.value %}
+{%
+  set classes = [
+    'paragraph',
+    'paragraph--type--' ~ paragraph.bundle|clean_class,
+    not paragraph.isPublished() ? 'paragraph--unpublished',
+    'cove-component',
+    'cove-embed',
+    'cove-embed--' ~ embed_type|clean_class,
+    paragraph.field_background.value ? 'cove-bg--' ~ paragraph.field_background.value|clean_class,
+  ]
+%}
+{% if embed %}
+  <div{{ attributes.addClass(classes) }}>
+    {# The carousel is 80% wide, outside .container. #}
+    <div class="{{ embed_type == 'latest_editions' ? 'cove-embed__frame' : 'container' }}">
+      {% if paragraph.field_title.value or paragraph.field_text.value %}
+        <div class="cove-embed__header">
+          {% if paragraph.field_title.value %}
+            <h2 class="cove-embed__title"><span>{{ paragraph.field_title.value }}</span></h2>
+          {% endif %}
+          {% if paragraph.field_text.value %}
+            <div class="cove-embed__intro">{{ content.field_text }}</div>
+          {% endif %}
+        </div>
+      {% endif %}
+      {{ embed }}
+    </div>
+  </div>
+{% endif %}

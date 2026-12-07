@@ -1,0 +1,21 @@
+uuid: e7e7390a-ab92-4bb0-9bcf-c2631c646a2a
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_columns
+    - paragraphs.paragraphs_type.logo_list
+  module:
+    - options
+id: paragraph.logo_list.field_columns
+field_name: field_columns
+entity_type: paragraph
+bundle: logo_list
+label: Columns
+description: 'Logos per row on a computer. An incomplete last row is centred. Two per row on a phone.'
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_integer

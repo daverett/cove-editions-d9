@@ -1,0 +1,19 @@
+uuid: 9ad184a9-9176-4a75-801b-93bc8340200d
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.title_image_item.field_link
+    - field.field.paragraph.title_image_item.field_media
+    - field.field.paragraph.title_image_item.field_title
+    - paragraphs.paragraphs_type.title_image_item
+id: paragraph.title_image_item.default
+targetEntityType: paragraph
+bundle: title_image_item
+mode: default
+content: {  }
+hidden:
+  breadcrumbs: true
+  field_link: true
+  field_media: true
+  field_title: true

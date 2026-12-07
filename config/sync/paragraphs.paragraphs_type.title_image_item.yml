@@ -1,0 +1,10 @@
+uuid: b27c21eb-24ef-4036-bbf4-c85855d4f987
+langcode: en
+status: true
+dependencies: {  }
+id: title_image_item
+label: 'Title + Image item'
+icon_uuid: null
+icon_default: null
+description: ''
+behavior_plugins: {  }

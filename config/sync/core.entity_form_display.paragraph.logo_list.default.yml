@@ -1,0 +1,58 @@
+uuid: 1dbf9d2d-4613-42b0-9c18-7d6049037824
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.logo_list.field_background
+    - field.field.paragraph.logo_list.field_columns
+    - field.field.paragraph.logo_list.field_items
+    - field.field.paragraph.logo_list.field_title
+    - paragraphs.paragraphs_type.logo_list
+  module:
+    - paragraphs
+id: paragraph.logo_list.default
+targetEntityType: paragraph
+bundle: logo_list
+mode: default
+content:
+  field_background:
+    type: options_select
+    weight: 3
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_columns:
+    type: options_select
+    weight: 1
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_items:
+    type: paragraphs
+    weight: 4
+    region: content
+    settings:
+      title: Component
+      title_plural: Components
+      edit_mode: closed
+      closed_mode: summary
+      autocollapse: none
+      closed_mode_threshold: 0
+      add_mode: dropdown
+      form_display_mode: default
+      default_paragraph_type: _none
+      features:
+        collapse_edit_all: collapse_edit_all
+        duplicate: duplicate
+    third_party_settings: {  }
+  field_title:
+    type: string_textfield
+    weight: 0
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+hidden:
+  created: true
+  status: true

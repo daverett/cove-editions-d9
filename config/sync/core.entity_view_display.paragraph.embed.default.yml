@@ -1,0 +1,29 @@
+uuid: 06a673f0-4c54-4a14-a2ee-e10da7a0b8c5
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.embed.field_background
+    - field.field.paragraph.embed.field_embed
+    - field.field.paragraph.embed.field_text
+    - field.field.paragraph.embed.field_title
+    - paragraphs.paragraphs_type.embed
+  module:
+    - text
+id: paragraph.embed.default
+targetEntityType: paragraph
+bundle: embed
+mode: default
+content:
+  field_text:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 2
+    region: content
+hidden:
+  breadcrumbs: true
+  field_background: true
+  field_embed: true
+  field_title: true

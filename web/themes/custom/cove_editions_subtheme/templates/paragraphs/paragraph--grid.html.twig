@@ -1,0 +1,21 @@
+{{ attach_library('cove_editions_subtheme/components') }}
+{%
+  set classes = [
+    'paragraph',
+    'paragraph--type--' ~ paragraph.bundle|clean_class,
+    not paragraph.isPublished() ? 'paragraph--unpublished',
+    'cove-component',
+    'cove-grid',
+    'cove-grid--' ~ grid_style|clean_class,
+    'cove-grid--cols-' ~ grid_columns,
+    paragraph.field_background.value ? 'cove-bg--' ~ paragraph.field_background.value|clean_class,
+  ]
+%}
+<div{{ attributes.addClass(classes) }}>
+  <div class="container">
+    {% if paragraph.field_title.value %}
+      <h2 class="cove-grid__title">{{ paragraph.field_title.value }}</h2>
+    {% endif %}
+    {{ content.field_items }}
+  </div>
+</div>

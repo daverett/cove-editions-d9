@@ -7,6 +7,7 @@ dependencies:
   module:
     - comment
     - field_permissions
+    - media
     - search
     - system
     - view_unpublished
@@ -53,6 +54,7 @@ permissions:
   - 'view field_special_roles'
   - 'view field_surname'
   - 'view field_vetted_'
+  - 'view media'
   - 'view own field_annotator'
   - 'view own field_authored_at_rc1'
   - 'view own field_authored_at_rc2'

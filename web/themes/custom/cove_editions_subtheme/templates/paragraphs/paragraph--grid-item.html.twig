@@ -1,0 +1,38 @@
+{%
+  set classes = [
+    'paragraph',
+    'paragraph--type--' ~ paragraph.bundle|clean_class,
+    not paragraph.isPublished() ? 'paragraph--unpublished',
+    'cove-grid__item',
+  ]
+%}
+{% set title = paragraph.field_title.value %}
+{% set new_tab = item_link and item_link.external and grid_style != 'card' %}
+{% if item_image %}
+  {% set image %}<img class="cove-grid__image" src="{{ item_image.url }}" alt="{{ item_image.alt }}">{% endset %}
+{% endif %}
+<div{{ attributes.addClass(classes) }}>
+  {% if grid_style == 'titled' and title %}
+    <h2 class="cove-grid__heading">{{ title }}</h2>
+  {% endif %}
+
+  {% if item_image %}
+    {% if item_link and grid_style != 'card' %}
+      <a class="cove-grid__media" href="{{ item_link.url }}"{% if new_tab %} target="_blank" rel="noopener"{% endif %}>{{ image }}</a>
+    {% else %}
+      <div class="cove-grid__media">{{ image }}</div>
+    {% endif %}
+  {% endif %}
+
+  {% if grid_style == 'card' %}
+    {% if title %}
+      <h3 class="cove-grid__heading">{{ title }}</h3>
+    {% endif %}
+    {{ content.field_text }}
+    {% if item_link and item_link.title %}
+      <a class="cove-button" href="{{ item_link.url }}"><span class="cove-button__label">{{ item_link.title }}</span></a>
+    {% endif %}
+  {% elseif grid_style == 'titled' %}
+    {{ content.field_text }}
+  {% endif %}
+</div>

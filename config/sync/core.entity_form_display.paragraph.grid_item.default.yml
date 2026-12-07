@@ -1,0 +1,53 @@
+uuid: 77ffe10c-7f99-4be3-9ce8-6ab17f8c5144
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.grid_item.field_link
+    - field.field.paragraph.grid_item.field_media
+    - field.field.paragraph.grid_item.field_text
+    - field.field.paragraph.grid_item.field_title
+    - paragraphs.paragraphs_type.grid_item
+  module:
+    - link
+    - media_library
+    - text
+id: paragraph.grid_item.default
+targetEntityType: paragraph
+bundle: grid_item
+mode: default
+content:
+  field_link:
+    type: link_default
+    weight: 3
+    region: content
+    settings:
+      placeholder_url: ''
+      placeholder_title: ''
+    third_party_settings: {  }
+  field_media:
+    type: media_library_widget
+    weight: 0
+    region: content
+    settings:
+      media_types: {  }
+    third_party_settings: {  }
+  field_text:
+    type: text_textarea
+    weight: 2
+    region: content
+    settings:
+      rows: 5
+      placeholder: ''
+    third_party_settings: {  }
+  field_title:
+    type: string_textfield
+    weight: 1
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+hidden:
+  created: true
+  status: true

@@ -1,0 +1,425 @@
+
+/* Components handle their own spacing. */
+.page-node-type-landing-page .main-container section {
+  margin-bottom: 0;
+}
+
+.cove-bg--white,
+.cove-bg--light,
+.cove-bg--teal {
+  padding-top: 80px;
+  padding-bottom: 80px;
+}
+
+/* Gap before the footer; excluded components set their own. */
+.field--name-field-components > .field__item:last-child > .cove-component:not(.cove-bg--white, .cove-bg--light, .cove-bg--teal, .cove-hero, .cove-accordion, .cove-embed--editions-full, .cove-embed--editions-teaser) {
+  padding-bottom: 30px;
+}
+
+.cove-bg--white {
+  background-color: #fffffe;
+}
+
+/* Consecutive components with the same background read as one section. */
+.field__item:has(> .cove-bg--white) + .field__item > .cove-bg--white,
+.field__item:has(> .cove-bg--light) + .field__item > .cove-bg--light,
+.field__item:has(> .cove-bg--teal) + .field__item > .cove-bg--teal {
+  padding-top: 0;
+}
+
+.field__item:has(> .cove-bg--white):has(+ .field__item > .cove-bg--white) > .cove-bg--white,
+.field__item:has(> .cove-bg--light):has(+ .field__item > .cove-bg--light) > .cove-bg--light,
+.field__item:has(> .cove-bg--teal):has(+ .field__item > .cove-bg--teal) > .cove-bg--teal {
+  display: flow-root;
+  padding-bottom: 0;
+}
+
+/* Margin, not padding, so the last paragraph margin collapses into it. */
+.field__item:has(> .cove-bg--white):has(+ .field__item > .cove-bg--white) > .cove-bg--white > .container,
+.field__item:has(> .cove-bg--light):has(+ .field__item > .cove-bg--light) > .cove-bg--light > .container,
+.field__item:has(> .cove-bg--teal):has(+ .field__item > .cove-bg--teal) > .cove-bg--teal > .container {
+  margin-bottom: 40px;
+}
+
+.cove-bg--light {
+  background-color: #e3e1df;
+}
+
+/* The theme reads heading colors from these variables. */
+.cove-bg--teal,
+.cove-carousel {
+  color: #e3e1df;
+  --dxt-color-headings: #e3e1df;
+  --bs-heading-color: #e3e1df;
+}
+
+.cove-bg--teal {
+  background-color: #279eb2;
+}
+
+.cove-bg--teal a:not(.cove-button) {
+  color: inherit;
+  text-decoration: underline;
+}
+
+.cove-hero {
+  display: flex;
+  align-items: center;
+  padding: 80px 0;
+  background-position: 50% 0;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+.cove-hero--full {
+  min-height: 100vh;
+  padding: 0;
+}
+
+.cove-hero--parallax {
+  background-attachment: fixed;
+}
+
+.cove-hero__box {
+  flex: 1;
+  min-width: 0;
+  margin: 0 5% 0 6%;
+  padding: 40px;
+  background-color: rgba(102, 137, 161, 0.816);
+  color: #fff;
+  text-align: center;
+  animation: cove-fade-in 1s both;
+}
+
+.cove-hero__title {
+  margin: 0 0 10px;
+  color: #fff;
+}
+
+/* Size on the span: the h2 keeps the theme size, so letter-spacing matches. */
+.cove-hero__title > span,
+.cove-embed__title > span {
+  font-size: 36px;
+}
+
+.cove-hero__box p {
+  color: #fff;
+  font-size: 20px;
+  line-height: 32px;
+}
+
+@keyframes cove-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cove-hero__box {
+    animation: none;
+  }
+}
+
+.cove-grid__title {
+  text-align: center;
+}
+
+.cove-grid__items {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0 -15px;
+}
+
+.cove-grid__col {
+  flex: 0 0 100%;
+  max-width: 100%;
+  min-width: 0;
+  padding: 0 15px;
+}
+
+.cove-grid__heading {
+  overflow-wrap: anywhere;
+}
+
+.cove-component .text-formatted {
+  overflow-wrap: break-word;
+}
+
+/* Logos stay on two columns on mobile. */
+@media (max-width: 767.98px) {
+  .cove-grid--logo.cove-grid--cols-2 .cove-grid__col,
+  .cove-grid--logo.cove-grid--cols-3 .cove-grid__col,
+  .cove-grid--logo.cove-grid--cols-4 .cove-grid__col {
+    flex-basis: 50%;
+    max-width: 50%;
+  }
+}
+
+@media (min-width: 768px) {
+  .cove-grid--cols-2 .cove-grid__col {
+    flex-basis: 50%;
+    max-width: 50%;
+  }
+
+  .cove-grid--cols-3 .cove-grid__col {
+    flex-basis: 33.3333%;
+    max-width: 33.3333%;
+  }
+
+  .cove-grid--cols-4 .cove-grid__col {
+    flex-basis: 25%;
+    max-width: 25%;
+  }
+}
+
+.cove-grid--card .cove-grid__image {
+  display: block;
+  width: 100%;
+  margin-bottom: 15px;
+}
+
+.cove-button {
+  display: inline-block;
+  margin: 10px 0;
+  padding: 6px 12px;
+  border: 1px solid #25597c;
+  border-radius: 3px;
+  background-color: #25597c;
+  color: #f3f2ee;
+  font-size: 16px;
+  line-height: 24px;
+  text-decoration: none;
+}
+
+.cove-button:hover,
+.cove-button:focus {
+  border-color: #279eb2;
+  background-color: #279eb2;
+  color: #f3f2ee;
+}
+
+.cove-button__label {
+  display: block;
+  margin-bottom: 10px;
+  line-height: 25.6px;
+}
+
+.cove-grid--titled .cove-grid__col + .cove-grid__col {
+  margin-top: 40px;
+}
+
+.cove-grid--titled .cove-grid__heading {
+  text-align: center;
+}
+
+.cove-grid--titled .cove-grid__item,
+.cove-grid--logo .cove-grid__item {
+  text-align: center;
+}
+
+.cove-grid--titled .cove-grid__image {
+  width: 50%;
+}
+
+.cove-grid--logo .cove-grid__image {
+  width: 200px;
+  max-width: 100%;
+}
+
+/* Centres the logos of an incomplete last row. */
+.cove-grid--logo .cove-grid__items {
+  justify-content: center;
+}
+
+.cove-grid--logo .cove-grid__col {
+  margin-bottom: -30px;
+}
+
+.cove-grid--card .cove-grid__col {
+  margin-bottom: 30px;
+}
+
+.cove-accordion {
+  padding-bottom: 80px;
+}
+
+.cove-accordion__title {
+  text-align: center;
+}
+
+.cove-video__frame {
+  margin-bottom: 20px;
+  aspect-ratio: 16 / 9;
+}
+
+.cove-video__frame .field,
+.cove-video__frame .field__item,
+.cove-video__frame .media {
+  height: 100%;
+}
+
+.cove-video__frame iframe.media-oembed-content {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.cove-embed__title {
+  text-align: center;
+}
+
+/* One empty line under the title. */
+.cove-embed__header + .search-block-form {
+  margin-top: calc(1.6em + 20px);
+}
+
+.cove-embed__frame {
+  margin: 0 10%;
+}
+
+.cove-embed__frame > .cove-embed__header {
+  padding: 0 15px 30px;
+}
+
+.cove-embed__intro {
+  font-weight: 300;
+  text-align: center;
+}
+
+.cove-embed__intro p {
+  font-size: 20px;
+  line-height: 32px;
+}
+
+.cove-carousel {
+  padding: 10px;
+  background-color: #7a7066;
+}
+
+.cove-carousel a,
+.cove-carousel a:hover,
+.cove-carousel a:focus {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* All slides share one grid cell, so the carousel keeps the height of the tallest one. */
+.cove-carousel .carousel-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.cove-carousel .carousel-item {
+  display: block;
+  grid-area: 1 / 1;
+  margin-right: 0;
+  visibility: hidden;
+  transition-duration: 0.8s;
+  transition-timing-function: ease;
+}
+
+.cove-carousel.is-quick .carousel-item {
+  transition-duration: 0.2s;
+}
+
+.cove-carousel .carousel-item.active,
+.cove-carousel .carousel-item-next,
+.cove-carousel .carousel-item-prev {
+  visibility: visible;
+}
+
+/* The incoming slide must jump to its start position before it slides in. */
+.cove-carousel .carousel-item:not(.active, .carousel-item-start, .carousel-item-end) {
+  transition: none;
+}
+
+.cove-carousel__nav {
+  position: absolute;
+  top: 50%;
+  z-index: 1;
+  box-sizing: content-box;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 10px solid transparent;
+  background: rgba(0, 0, 0, 0.5);
+  transform: translateY(-50%);
+}
+
+.cove-carousel__nav--prev {
+  left: 10px;
+}
+
+.cove-carousel__nav--next {
+  right: 10px;
+  transform: translateY(-50%) rotate(180deg);
+}
+
+/* Chevron made of two bars. */
+.cove-carousel__nav::before,
+.cove-carousel__nav::after {
+  content: "";
+  position: absolute;
+  left: 26%;
+  width: 2px;
+  height: 50%;
+  background: #fff;
+  backface-visibility: hidden;
+  transition: transform 0.3s;
+}
+
+.cove-carousel__nav::before {
+  top: 0;
+  transform: translateX(-50%) rotate(45deg);
+  transform-origin: 0 100%;
+}
+
+.cove-carousel__nav::after {
+  top: 50%;
+  transform: translateX(-50%) rotate(-45deg);
+  transform-origin: 0 0;
+}
+
+.cove-carousel__nav:hover::before {
+  transform: translateY(-1px) translateX(-50%) rotate(55deg);
+}
+
+.cove-carousel__nav:hover::after {
+  transform: translateY(1px) translateX(-50%) rotate(-55deg);
+}
+
+@media (max-width: 75rem) {
+  .cove-carousel__nav {
+    display: none;
+  }
+}
+
+.cove-footer {
+  padding-top: 60px;
+}
+
+/* Bottom padding replaces the old paragraph margin. */
+.cove-footer__button {
+  display: block;
+  width: 100%;
+  margin-top: 20px;
+  padding: 10px 10px 20px;
+  line-height: 25.6px;
+}
+
+.cove-footer p:has(> .cove-footer__button) {
+  margin-bottom: 0;
+}
+
+.cove-footer .cove-footer__button:hover,
+.cove-footer .cove-footer__button:focus {
+  background-color: #7a7066;
+  color: #e3e1df;
+}
+
+.cove-footer .form-control {
+  color: #212529;
+}

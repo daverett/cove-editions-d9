@@ -1,0 +1,22 @@
+{{ attach_library('cove_editions_subtheme/components') }}
+{%
+  set classes = [
+    'paragraph',
+    'paragraph--type--' ~ paragraph.bundle|clean_class,
+    not paragraph.isPublished() ? 'paragraph--unpublished',
+    'cove-component',
+    'cove-video',
+  ]
+%}
+<div{{ attributes.addClass(classes) }}>
+  {% if content.field_video[0] %}
+    <div class="container">
+      <div class="cove-video__frame">
+        {{ content.field_video }}
+      </div>
+    </div>
+  {% else %}
+    {# Empty, but bubbles the media access cache metadata. #}
+    {{ content.field_video }}
+  {% endif %}
+</div>

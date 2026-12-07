@@ -1,0 +1,24 @@
+uuid: 16fda623-f650-48fe-866e-8277d6875774
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_media
+    - media.type.image
+    - paragraphs.paragraphs_type.hero
+id: paragraph.hero.field_media
+field_name: field_media
+entity_type: paragraph
+bundle: hero
+label: Image
+description: 'Background image. Without one, the text box shows on the page background.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:media'
+  handler_settings:
+    target_bundles:
+      image: image
+field_type: entity_reference

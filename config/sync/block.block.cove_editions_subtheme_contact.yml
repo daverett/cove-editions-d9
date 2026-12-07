@@ -1,0 +1,26 @@
+uuid: 203c5d2e-6a36-4bd3-9950-e0fce22262ce
+langcode: en
+status: true
+dependencies:
+  config:
+    - webform.webform.contact
+  module:
+    - webform
+  theme:
+    - cove_editions_subtheme
+id: cove_editions_subtheme_contact
+theme: cove_editions_subtheme
+region: footer
+weight: -10
+provider: null
+plugin: webform_block
+settings:
+  id: webform_block
+  label: 'Webform: Contact'
+  label_display: visible
+  provider: webform
+  webform_id: contact
+  default_data: ''
+  redirect: false
+  lazy: false
+visibility: {  }

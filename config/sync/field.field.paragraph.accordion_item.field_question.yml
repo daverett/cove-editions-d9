@@ -1,0 +1,19 @@
+uuid: 6aff08db-d8db-40b5-8b1c-804efb286055
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_question
+    - paragraphs.paragraphs_type.accordion_item
+id: paragraph.accordion_item.field_question
+field_name: field_question
+entity_type: paragraph
+bundle: accordion_item
+label: Question
+description: 'Shown in the list. The answer opens on click.'
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string_long
