@@ -224,6 +224,13 @@
   width: 50%;
 }
 
+/* Half width is too small on phones; width carries the cap because the base theme forces max-width: 100% !important on images. */
+@media (max-width: 767.98px) {
+  .cove-grid--titled .cove-grid__image {
+    width: min(100%, 400px);
+  }
+}
+
 .cove-grid--logo .cove-grid__image {
   width: 200px;
   max-width: 100%;
