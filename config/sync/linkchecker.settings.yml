@@ -3,7 +3,7 @@ _core:
 scan_blocks: null
 check_links_types: 0
 default_url_scheme: 'https://'
-base_path: 'https://dev-cove-editions.pantheonsite.io'
+base_path: editions.covecollective.org
 search_published_contents_only: true
 extract:
   from_a: false
