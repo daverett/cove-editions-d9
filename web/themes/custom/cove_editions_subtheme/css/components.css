@@ -12,7 +12,7 @@
 }
 
 /* Gap before the footer; excluded components set their own. */
-.field--name-field-components > .field__item:last-child > .cove-component:not(.cove-bg--white, .cove-bg--light, .cove-bg--teal, .cove-hero, .cove-accordion, .cove-embed--editions-full, .cove-embed--editions-teaser) {
+.field--name-field-components > .field__item:last-child > .cove-component:not(.cove-bg--white, .cove-bg--light, .cove-bg--teal, .cove-hero, .cove-accordion, .cove-embed--editions-full, .cove-embed--editions-teaser, .cove-embed--search) {
   padding-bottom: 30px;
 }
 
@@ -269,6 +269,12 @@
 
 .cove-embed__title {
   text-align: center;
+}
+
+/* Without a background, the search would touch the components around it. */
+.cove-embed--search:not(.cove-bg--white, .cove-bg--light, .cove-bg--teal) {
+  padding-top: 40px;
+  padding-bottom: 40px;
 }
 
 /* One empty line under the title. */
