@@ -1,0 +1,31 @@
+uuid: 3448a972-b192-4f99-a0eb-2632404b5d83
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.hero.field_height
+    - field.field.paragraph.hero.field_media
+    - field.field.paragraph.hero.field_parallax
+    - field.field.paragraph.hero.field_text
+    - field.field.paragraph.hero.field_title
+    - paragraphs.paragraphs_type.hero
+  module:
+    - text
+id: paragraph.hero.default
+targetEntityType: paragraph
+bundle: hero
+mode: default
+content:
+  field_text:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 2
+    region: content
+hidden:
+  breadcrumbs: true
+  field_height: true
+  field_media: true
+  field_parallax: true
+  field_title: true

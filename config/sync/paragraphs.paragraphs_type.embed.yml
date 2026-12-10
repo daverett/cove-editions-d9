@@ -1,0 +1,10 @@
+uuid: 047ceda4-dd1c-4db3-88da-b28cc69ef8a3
+langcode: en
+status: true
+dependencies: {  }
+id: embed
+label: 'Embedded block'
+icon_uuid: null
+icon_default: null
+description: 'Latest editions, search form or editions list.'
+behavior_plugins: {  }

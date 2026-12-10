@@ -1,0 +1,8 @@
+<div{{ attributes.addClass('col-sm-4', 'cove-footer__column') }}>
+  {{ title_prefix }}
+  {% if label %}
+    <div class="views-title"><h2>{{ label }}</h2></div>
+  {% endif %}
+  {{ title_suffix }}
+  {{ content }}
+</div>

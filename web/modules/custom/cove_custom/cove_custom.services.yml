@@ -1,0 +1,14 @@
+services:
+  cove_custom.dxpr_page_parser:
+    class: Drupal\cove_custom\DxprMigration\DxprPageParser
+    public: false
+
+  cove_custom.dxpr_page_migrator:
+    class: Drupal\cove_custom\DxprMigration\DxprPageMigrator
+    arguments:
+      - '@entity_type.manager'
+      - '@database'
+      - '@config.factory'
+      - '@state'
+      - '@file_system'
+      - '@cove_custom.dxpr_page_parser'

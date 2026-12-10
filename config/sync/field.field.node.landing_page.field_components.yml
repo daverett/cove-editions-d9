@@ -1,0 +1,42 @@
+uuid: 49c41cb0-0cf5-4e3d-a8e4-719a487118a8
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_components
+    - node.type.landing_page
+    - paragraphs.paragraphs_type.accordion
+    - paragraphs.paragraphs_type.embed
+    - paragraphs.paragraphs_type.grid
+    - paragraphs.paragraphs_type.hero
+    - paragraphs.paragraphs_type.logo_list
+    - paragraphs.paragraphs_type.text
+    - paragraphs.paragraphs_type.title_image_list
+    - paragraphs.paragraphs_type.video
+  module:
+    - entity_reference_revisions
+id: node.landing_page.field_components
+field_name: field_components
+entity_type: node
+bundle: landing_page
+label: Components
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:paragraph'
+  handler_settings:
+    target_bundles:
+      hero: hero
+      text: text
+      grid: grid
+      accordion: accordion
+      video: video
+      embed: embed
+      title_image_list: title_image_list
+      logo_list: logo_list
+    negate: 0
+    target_bundles_drag_drop: {  }
+field_type: entity_reference_revisions

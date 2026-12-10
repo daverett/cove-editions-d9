@@ -1,0 +1,21 @@
+uuid: 83d4f7b2-01da-410c-9f86-59147a2a3116
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_parallax
+    - paragraphs.paragraphs_type.hero
+id: paragraph.hero.field_parallax
+field_name: field_parallax
+entity_type: paragraph
+bundle: hero
+label: Parallax
+description: 'The image stays still while the page scrolls.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  on_label: 'Yes'
+  off_label: 'No'
+field_type: boolean

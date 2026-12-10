@@ -1,0 +1,10 @@
+uuid: ab9f43de-8e90-4010-b443-4813a4d56637
+langcode: en
+status: true
+dependencies: {  }
+id: grid
+label: Cards
+icon_uuid: null
+icon_default: null
+description: 'Image cards with a title, text and button.'
+behavior_plugins: {  }

@@ -1,0 +1,10 @@
+uuid: e4b6b5ce-9a6a-4e82-a478-d9452e7e4ac4
+langcode: en
+status: true
+dependencies: {  }
+id: logo_item
+label: Logo
+icon_uuid: null
+icon_default: null
+description: ''
+behavior_plugins: {  }

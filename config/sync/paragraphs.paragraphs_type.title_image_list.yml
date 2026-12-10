@@ -1,0 +1,10 @@
+uuid: d723430e-b582-4fd6-b5c0-c4eb721bee44
+langcode: en
+status: true
+dependencies: {  }
+id: title_image_list
+label: 'Title + Image (Link)'
+icon_uuid: null
+icon_default: null
+description: 'Titled images with a link, one per row.'
+behavior_plugins: {  }

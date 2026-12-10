@@ -7,6 +7,16 @@
  * Place your custom PHP code in this file.
  */
 
+use Drupal\block\BlockInterface;
+use Drupal\block\Entity\Block;
+use Drupal\Core\Block\BlockPluginInterface;
+use Drupal\Core\Cache\CacheableMetadata;
+use Drupal\file\FileInterface;
+use Drupal\image\Plugin\Field\FieldType\ImageItem;
+use Drupal\link\LinkItemInterface;
+use Drupal\media\MediaInterface;
+use Drupal\paragraphs\ParagraphInterface;
+
 // phpcs:disable
 /**
  * Prepares variables for the html template. Adds node object.
@@ -99,6 +109,21 @@ function cove_editions_subtheme_preprocess_block(&$variables) {
   // Include DXPR Theme full search block css library.
   if ($variables['plugin_id'] === 'full_screen_search') {
     $variables['#attached']['library'][] = 'cove_editions_subtheme/dxpr-theme-full-screen-search';
+  }
+}
+
+/**
+ * Implements hook_theme_suggestions_block_alter().
+ */
+function cove_editions_subtheme_theme_suggestions_block_alter(array &$suggestions, array $variables): void {
+  // Layout Builder blocks have no #id.
+  $block_id = $variables['elements']['#id'] ?? NULL;
+  if (!is_string($block_id)) {
+    return;
+  }
+  $block = Block::load($block_id);
+  if ($block instanceof BlockInterface && $block->getRegion() === 'footer') {
+    $suggestions[] = 'block__cove_footer';
   }
 }
 
@@ -199,4 +224,218 @@ function cove_editions_subtheme_preprocess_views_view(array &$variables): void {
  */
 function cove_editions_subtheme_preprocess_views_view__cove_og_content(array &$variables) {
   $variables['#attached']['library'][] = 'cove_editions_subtheme/og-content-filter-scroll';
+}
+
+/**
+ * Gets the image of a paragraph's media field, with its cache metadata.
+ *
+ * @return array{url: string, alt: string}|null
+ *   The original file URL and alt text, or NULL when there is no usable image.
+ */
+function _cove_editions_subtheme_paragraph_image(ParagraphInterface $paragraph, CacheableMetadata $cacheability): ?array {
+  if (!$paragraph->hasField('field_media') || $paragraph->get('field_media')->isEmpty()) {
+    return NULL;
+  }
+  $media = $paragraph->get('field_media')->entity;
+  if (!$media instanceof MediaInterface) {
+    return NULL;
+  }
+  $access = $media->access('view', NULL, TRUE);
+  $cacheability->addCacheableDependency($media);
+  $cacheability->addCacheableDependency($access);
+  if (!$access->isAllowed() || !$media->hasField('field_media_image') || $media->get('field_media_image')->isEmpty()) {
+    return NULL;
+  }
+  $item = $media->get('field_media_image')->first();
+  if (!$item instanceof ImageItem) {
+    return NULL;
+  }
+  $file = $item->entity;
+  if (!$file instanceof FileInterface) {
+    return NULL;
+  }
+  $cacheability->addCacheableDependency($file);
+  return [
+    'url' => \Drupal::service('file_url_generator')->generateString($file->getFileUri()),
+    'alt' => (string) $item->get('alt')->getValue(),
+  ];
+}
+
+/**
+ * Implements hook_preprocess_paragraph__hero().
+ */
+function cove_editions_subtheme_preprocess_paragraph__hero(array &$variables): void {
+  $variables['hero_image_url'] = NULL;
+  $paragraph = $variables['paragraph'] ?? NULL;
+  if (!$paragraph instanceof ParagraphInterface) {
+    return;
+  }
+  $cacheability = new CacheableMetadata();
+  $image = _cove_editions_subtheme_paragraph_image($paragraph, $cacheability);
+  if ($image !== NULL) {
+    $variables['hero_image_url'] = $image['url'];
+  }
+  $cacheability->applyTo($variables);
+}
+
+/**
+ * Returns the grid style of a list paragraph bundle.
+ */
+function _cove_editions_subtheme_grid_style(string $bundle): ?string {
+  return match ($bundle) {
+    'grid' => 'card',
+    'title_image_list' => 'titled',
+    'logo_list' => 'logo',
+    default => NULL,
+  };
+}
+
+/**
+ * Implements hook_theme_suggestions_HOOK_alter() for paragraph templates.
+ */
+function cove_editions_subtheme_theme_suggestions_paragraph_alter(array &$suggestions, array $variables): void {
+  $paragraph = $variables['elements']['#paragraph'] ?? NULL;
+  if (!$paragraph instanceof ParagraphInterface) {
+    return;
+  }
+  $bundle = $paragraph->bundle();
+  if (in_array($bundle, ['title_image_list', 'logo_list'], TRUE)) {
+    $suggestions[] = 'paragraph__grid';
+  }
+  if (in_array($bundle, ['title_image_item', 'logo_item'], TRUE)) {
+    $suggestions[] = 'paragraph__grid_item';
+  }
+}
+
+/**
+ * Implements hook_theme_suggestions_HOOK_alter() for field templates.
+ */
+function cove_editions_subtheme_theme_suggestions_field_alter(array &$suggestions, array $variables): void {
+  $element = $variables['element'];
+  if (!isset($element['#entity_type'], $element['#field_name'], $element['#bundle'])) {
+    return;
+  }
+  if ($element['#entity_type'] === 'paragraph'
+    && $element['#field_name'] === 'field_items'
+    && in_array($element['#bundle'], ['title_image_list', 'logo_list'], TRUE)) {
+    $suggestions[] = 'field__paragraph__field_items__grid';
+  }
+}
+
+/**
+ * Implements hook_preprocess_paragraph__grid().
+ */
+function cove_editions_subtheme_preprocess_paragraph__grid(array &$variables): void {
+  $paragraph = $variables['paragraph'] ?? NULL;
+  $variables['grid_style'] = 'card';
+  $variables['grid_columns'] = 3;
+  if (!$paragraph instanceof ParagraphInterface) {
+    return;
+  }
+  $style = _cove_editions_subtheme_grid_style($paragraph->bundle());
+  if ($style === NULL) {
+    return;
+  }
+  $variables['grid_style'] = $style;
+  if ($style === 'titled') {
+    $variables['grid_columns'] = 1;
+  }
+  elseif ($paragraph->hasField('field_columns') && !$paragraph->get('field_columns')->isEmpty()) {
+    $variables['grid_columns'] = (int) $paragraph->get('field_columns')->value;
+  }
+}
+
+/**
+ * Implements hook_preprocess_paragraph__grid_item().
+ */
+function cove_editions_subtheme_preprocess_paragraph__grid_item(array &$variables): void {
+  $variables['grid_style'] = 'card';
+  $variables['item_image'] = NULL;
+  $variables['item_link'] = NULL;
+  $paragraph = $variables['paragraph'] ?? NULL;
+  if (!$paragraph instanceof ParagraphInterface) {
+    return;
+  }
+  $cacheability = new CacheableMetadata();
+  $parent = $paragraph->getParentEntity();
+  if ($parent instanceof ParagraphInterface) {
+    $cacheability->addCacheableDependency($parent);
+    $style = _cove_editions_subtheme_grid_style($parent->bundle());
+    if ($style !== NULL) {
+      $variables['grid_style'] = $style;
+    }
+  }
+  $variables['item_image'] = _cove_editions_subtheme_paragraph_image($paragraph, $cacheability);
+  if ($paragraph->hasField('field_link') && !$paragraph->get('field_link')->isEmpty()) {
+    $link = $paragraph->get('field_link')->first();
+    if (!$link instanceof LinkItemInterface) {
+      $cacheability->applyTo($variables);
+      return;
+    }
+    $url = $link->getUrl();
+    if ($url->isRouted() && in_array($url->getRouteName(), ['<nolink>', '<none>'], TRUE)) {
+      $cacheability->applyTo($variables);
+      return;
+    }
+    $generated = $url->toString(TRUE);
+    $cacheability->addCacheableDependency($generated);
+    $variables['item_link'] = [
+      'url' => $generated->getGeneratedUrl(),
+      'title' => (string) $link->get('title')->getValue(),
+      'external' => $url->isExternal(),
+    ];
+  }
+  $cacheability->applyTo($variables);
+}
+
+/**
+ * Implements hook_preprocess_paragraph__embed().
+ *
+ * Builds the chosen block from a closed list of allowed blocks.
+ */
+function cove_editions_subtheme_preprocess_paragraph__embed(array &$variables): void {
+  $variables['embed'] = NULL;
+  $paragraph = $variables['paragraph'] ?? NULL;
+  if (!$paragraph instanceof ParagraphInterface || !$paragraph->hasField('field_embed') || $paragraph->get('field_embed')->isEmpty()) {
+    return;
+  }
+  $value = $paragraph->get('field_embed')->value;
+  $plugin_id = match ($value) {
+    'search' => 'search_form_block',
+    'latest_editions' => 'views_block:frontpage_slider-latest_editions',
+    'editions_full' => 'views_block:editions_home-editions_full',
+    'editions_teaser' => 'views_block:editions_home-editions_teaser',
+    default => NULL,
+  };
+  if ($plugin_id === NULL) {
+    \Drupal::logger('cove_editions_subtheme')->warning('Unknown embed value "@value" on paragraph @id.', [
+      '@value' => $value,
+      '@id' => $paragraph->id(),
+    ]);
+    return;
+  }
+  $block_manager = \Drupal::service('plugin.manager.block');
+  // A renamed or deleted view display must not take the whole page down.
+  if (!$block_manager->hasDefinition($plugin_id)) {
+    \Drupal::logger('cove_editions_subtheme')->error('Embed block @plugin does not exist.', ['@plugin' => $plugin_id]);
+    return;
+  }
+  $block = $block_manager->createInstance($plugin_id, []);
+  if (!$block instanceof BlockPluginInterface) {
+    \Drupal::logger('cove_editions_subtheme')->error('Embed plugin @plugin is not a block.', ['@plugin' => $plugin_id]);
+    return;
+  }
+  $access = $block->access(\Drupal::currentUser(), TRUE);
+  $cacheability = CacheableMetadata::createFromObject($access);
+  if ($access->isAllowed()) {
+    $build = $block->build();
+    // Empty blocks still bubble their cache metadata, so the section comes back
+    // with new content.
+    $cacheability->addCacheableDependency($block);
+    $cacheability->addCacheableDependency(CacheableMetadata::createFromRenderArray($build));
+    if (array_diff_key($build, ['#cache' => TRUE]) !== []) {
+      $variables['embed'] = $build;
+    }
+  }
+  $cacheability->applyTo($variables);
 }

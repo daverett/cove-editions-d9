@@ -1,0 +1,34 @@
+uuid: 07506a7c-25a5-466d-95eb-b195de3eb79a
+langcode: en
+status: true
+dependencies:
+  config:
+    - system.menu.footer
+  module:
+    - menu_block
+  theme:
+    - cove_editions_subtheme
+id: cove_editions_subtheme_footermenu
+theme: cove_editions_subtheme
+region: footer
+weight: -9
+provider: null
+plugin: 'menu_block:footer'
+settings:
+  id: 'menu_block:footer'
+  label: 'About COVE'
+  label_display: visible
+  provider: menu_block
+  follow: false
+  follow_parent: child
+  display_empty: false
+  label_link: false
+  label_type: block
+  level: 1
+  depth: 0
+  expand_all_items: false
+  parent: 'footer:'
+  render_parent: false
+  suggestion: footer
+  hide_on_nonactive: false
+visibility: {  }

@@ -1,0 +1,10 @@
+uuid: 72c6444f-ed12-4418-a148-f0852c55746a
+langcode: en
+status: true
+dependencies: {  }
+id: logo_list
+label: 'Logo list'
+icon_uuid: null
+icon_default: null
+description: 'Logos with a link, in columns.'
+behavior_plugins: {  }

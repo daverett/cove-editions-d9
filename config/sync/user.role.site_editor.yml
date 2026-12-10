@@ -1,0 +1,19 @@
+uuid: 8618fa46-8f0c-4cc1-8abc-10ccdfacdaaf
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.landing_page
+  module:
+    - dropzonejs
+    - node
+id: site_editor
+label: 'Site editor'
+weight: 8
+is_admin: null
+permissions:
+  - 'access content overview'
+  - 'dropzone upload files'
+  - 'edit any landing_page content'
+  - 'revert landing_page revisions'
+  - 'view landing_page revisions'

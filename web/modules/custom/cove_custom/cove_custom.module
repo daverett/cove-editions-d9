@@ -8,6 +8,7 @@
 declare(strict_types=1);
 
 use Drupal\Core\Form\FormStateInterface;
+use Drupal\cove_custom\Entity\AccordionItem;
 use Drupal\file\FileInterface;
 use Drupal\node\NodeInterface;
 use Drupal\views\Plugin\views\query\QueryPluginBase;
@@ -186,4 +187,13 @@ function _cove_custom_resolve_exhibit_from_request(): ?int {
   }
 
   return (int) $node->id();
+}
+
+/**
+ * Implements hook_entity_bundle_info_alter().
+ */
+function cove_custom_entity_bundle_info_alter(array &$bundles): void {
+  if (isset($bundles['paragraph']['accordion_item'])) {
+    $bundles['paragraph']['accordion_item']['class'] = AccordionItem::class;
+  }
 }

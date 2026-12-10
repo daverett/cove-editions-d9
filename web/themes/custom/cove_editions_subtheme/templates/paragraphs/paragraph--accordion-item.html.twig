@@ -1,0 +1,3 @@
+<div{{ attributes.addClass('paragraph', 'paragraph--type--' ~ paragraph.bundle|clean_class, not paragraph.isPublished() ? 'paragraph--unpublished') }}>
+  {{ content.field_text }}
+</div>

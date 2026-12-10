@@ -1,0 +1,10 @@
+uuid: ffbed96e-5604-4f46-90a1-c1dff3b0c882
+langcode: en
+status: true
+dependencies: {  }
+id: grid_item
+label: Card
+icon_uuid: null
+icon_default: null
+description: null
+behavior_plugins: {  }

@@ -1,0 +1,16 @@
+{{ attach_library('cove_editions_subtheme/components') }}
+{%
+  set classes = [
+    'paragraph',
+    'paragraph--type--' ~ paragraph.bundle|clean_class,
+    not paragraph.isPublished() ? 'paragraph--unpublished',
+    'cove-component',
+    paragraph.field_background.value ? 'cove-bg--' ~ paragraph.field_background.value|clean_class,
+    paragraph.field_alignment.value == 'center' ? 'text-center',
+  ]
+%}
+<div{{ attributes.addClass(classes) }}>
+  <div class="container">
+    {{ content.field_text }}
+  </div>
+</div>
