@@ -224,6 +224,7 @@ display:
           summary: ''
           empty_table: false
           caption: ''
+          class: ''
           row_class_special: 1
       row:
         type: fields

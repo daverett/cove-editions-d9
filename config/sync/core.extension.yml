@@ -117,6 +117,8 @@ module:
   rest: 0
   rip: 0
   search: 0
+  search_help: 0
+  search_node: 0
   serialization: 0
   shortcut: 0
   smtp: 0

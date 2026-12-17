@@ -1,0 +1,22 @@
+uuid: a8e6f2e6-1e68-4fb4-8f87-b795daaebe2e
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.contributor
+id: node.contributor.promote
+field_name: promote
+entity_type: node
+bundle: contributor
+label: 'Promoted to front page'
+description: ''
+required: false
+translatable: true
+default_value:
+  -
+    value: 1
+default_value_callback: ''
+settings:
+  on_label: 'On'
+  off_label: 'Off'
+field_type: boolean

@@ -253,6 +253,7 @@ display:
               align: ''
               separator: ''
               empty_column: false
+          class: ''
       query:
         type: views_query
         options: {  }

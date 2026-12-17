@@ -18,7 +18,6 @@ dependencies:
   module:
     - comment
     - contextual
-    - cove_categories
     - field_permissions
     - file
     - filter

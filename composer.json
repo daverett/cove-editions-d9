@@ -57,8 +57,8 @@
     "require": {
         "pantheon-upstreams/upstream-configuration": "dev-main",
         "composer/installers": "^1.9",
-        "drupal/core-composer-scaffold": "^10",
-        "drupal/core-recommended": "^10",
+        "drupal/core-composer-scaffold": "^11.4",
+        "drupal/core-recommended": "^11.4",
         "pantheon-systems/drupal-integrations": "^9",
         "cweagans/composer-patches": "^1.7",
         "drupal/admin_toolbar": "^3.6",
@@ -108,7 +108,7 @@
         "drupal/bootstrap_layout_builder": "^2.1",
         "drupal/layout_builder_blocks": "^1.1",
         "drupal/leaflet_layers": "^1.1",
-        "drupal/core-project-message": "^10",
+        "drupal/core-project-message": "^11.4",
         "guzzlehttp/guzzle": "^6 || ^7",
         "drupal/rip": "^1.1",
         "drupal/rdf": "^3.0@beta",
@@ -136,7 +136,7 @@
         "drupal/bootstrap5": "^4.0"
     },
     "require-dev": {
-        "drupal/core-dev": "^10"
+        "drupal/core-dev": "^11.4"
     },
     "conflict": {
         "drupal/drupal": "*"
@@ -215,7 +215,8 @@
             "drupal/core-project-message": true,
             "phpstan/extension-installer": true,
             "tbachert/spi": true,
-            "oomphinc/composer-installers-extender": true
+            "oomphinc/composer-installers-extender": true,
+            "symfony/runtime": true
         },
         "audit": {
             "block-insecure": false
