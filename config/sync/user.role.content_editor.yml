@@ -18,7 +18,6 @@ dependencies:
     - path
     - system
     - taxonomy
-    - tour
 _core:
   default_config_hash: Wur9kcEOwY1Jal81NssKnz3RhVJxAvBwyWQBGcA_1Go
 id: content_editor
@@ -31,7 +30,6 @@ permissions:
   - 'access contextual links'
   - 'access files overview'
   - 'access help pages'
-  - 'access tour'
   - 'administer url aliases'
   - 'create article content'
   - 'create field_items_in_this_chronology'

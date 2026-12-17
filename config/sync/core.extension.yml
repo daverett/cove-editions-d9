@@ -21,7 +21,6 @@ module:
   charts_c3: 0
   charts_google: 0
   charts_highcharts: 0
-  ckeditor: 0
   ckeditor5: 0
   ckeditor_media_resize: 0
   color_field: 0
@@ -29,8 +28,6 @@ module:
   comment: 0
   config: 0
   config_ignore: 0
-  config_update: 0
-  config_update_ui: 0
   contact: 0
   contextual: 0
   cove_anno_viewer: 0
@@ -42,29 +39,20 @@ module:
   datetime_range: 0
   dblog: 0
   devel: 0
-  devel_entity_updates: 0
   draggableviews: 0
-  draggableviews_demo: 0
   dropzonejs: 0
   dropzonejs_eb_widget: 0
-  dxpr_builder_block: 0
-  dxpr_builder_media: 0
-  dxpr_builder_page: 0
   dxpr_theme_helper: 0
   dynamic_page_cache: 0
   editor: 0
   entity_browser: 0
   entity_browser_entity_form: 0
-  entity_browser_example: 0
   entity_reference_revisions: 0
-  features: 0
-  features_ui: 0
   feeds: 0
   feeds_log: 0
   feeds_tamper: 0
   field: 0
   field_group: 0
-  field_group_migrate: 0
   field_permissions: 0
   field_ui: 0
   file: 0
@@ -78,22 +66,16 @@ module:
   history: 0
   image: 0
   image_captcha: 0
-  image_resize_filter: 0
   imagezoom: 0
   imagezoom_gallery: 0
   imce: 0
   inline_entity_form: 0
-  jquery_ui: 0
-  jquery_ui_datepicker: 0
-  jquery_ui_slider: 0
-  jquery_ui_touch_punch: 0
   jsonapi: 0
   layout_builder: 0
   layout_builder_blocks: 0
   layout_builder_expose_all_field_blocks: 0
   layout_discovery: 0
   leaflet: 0
-  leaflet_demo: 0
   leaflet_layers: 0
   leaflet_markercluster: 0
   leaflet_more_maps: 0
@@ -115,16 +97,6 @@ module:
   metatag_page_manager: 0
   metatag_verification: 0
   metatag_views: 0
-  migrate: 0
-  migrate_drupal: 0
-  migrate_drupal_ui: 0
-  migrate_example: 0
-  migrate_example_advanced: 0
-  migrate_example_advanced_setup: 0
-  migrate_example_setup: 0
-  migrate_plus: 0
-  migrate_tools: 0
-  migrate_upgrade: 0
   mysql: 0
   node: 0
   og: 0
@@ -144,7 +116,6 @@ module:
   reroute_email: 0
   rest: 0
   rip: 0
-  rules: 0
   search: 0
   serialization: 0
   shortcut: 0
@@ -158,8 +129,6 @@ module:
   text: 0
   token: 0
   toolbar: 0
-  tour: 0
-  typed_data: 0
   update: 0
   user: 0
   view_unpublished: 0
@@ -167,25 +136,20 @@ module:
   views_bulk_operations: 0
   views_field_view: 0
   views_geojson: 0
-  views_migration: 0
   views_slideshow: 0
   views_slideshow_cycle: 0
   views_timelinejs: 0
   views_ui: 0
   webform: 0
   webform_ui: 0
-  ymd_date: 0
   pathauto: 1
   externalauth: 10
   views: 10
   paragraphs: 11
-  dxpr_builder: 100
 theme:
   claro: 0
-  stable: 0
   stable9: 0
   bootstrap5: 0
   dxpr_theme: 0
   cove_editions_subtheme: 0
-  dxpr_theme_STARTERKIT: 0
 profile: standard
