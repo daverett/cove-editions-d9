@@ -244,3 +244,34 @@ function cove_custom_field_widget_single_element_entity_reference_autocomplete_f
     $element['target_id']['#autocomplete_query_parameters']['bundle'] = $entity->bundle();
   }
 }
+
+/**
+ * Implements hook_field_widget_single_element_form_alter().
+ *
+ * Widens the date input year range so historical dates pass core's 1900:2050
+ * check on save (https://www.drupal.org/i/3269890).
+ *
+ * @param array<string, mixed> $element
+ *   The widget element.
+ * @param \Drupal\Core\Form\FormStateInterface $form_state
+ *   The form state.
+ * @param array<string, mixed> $context
+ *   The widget context.
+ */
+function cove_custom_field_widget_single_element_form_alter(array &$element, FormStateInterface $form_state, array $context): void {
+  $items = $context['items'] ?? NULL;
+  if (!$items instanceof FieldItemListInterface
+    || !in_array($items->getFieldDefinition()->getType(), ['datetime', 'daterange'], TRUE)) {
+    return;
+  }
+
+  foreach (['value', 'end_value'] as $key) {
+    // Datelist widgets build their year select from the range: left as is.
+    if (!is_array($element[$key] ?? NULL) || ($element[$key]['#type'] ?? NULL) !== 'datetime') {
+      continue;
+    }
+    // Year 1 is the lowest an HTML date input accepts. Core checks against the
+    // year after the range end, and cannot build a date in year 10000.
+    $element[$key]['#date_year_range'] = '1:9998';
+  }
+}

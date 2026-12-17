@@ -1,0 +1,22 @@
+uuid: ee585d46-f04d-4f67-bc09-c56c7d150b38
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.course
+id: node.course.promote
+field_name: promote
+entity_type: node
+bundle: course
+label: 'Promoted to front page'
+description: ''
+required: false
+translatable: true
+default_value:
+  -
+    value: 1
+default_value_callback: ''
+settings:
+  on_label: 'On'
+  off_label: 'Off'
+field_type: boolean

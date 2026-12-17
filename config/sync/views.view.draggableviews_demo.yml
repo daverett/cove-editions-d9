@@ -235,7 +235,7 @@ display:
           exposed: true
           draggable_views_reference: 'draggableviews_demo:draggableviews_demo_order'
           draggable_views_null_order: before
-          draggable_views_pass_arguments: 0
+          draggable_views_pass_arguments: false
         created:
           id: created
           table: node_field_data
@@ -499,6 +499,7 @@ display:
           empty_table: false
           caption: ''
           description: ''
+          class: ''
       row:
         type: 'entity:node'
         options:

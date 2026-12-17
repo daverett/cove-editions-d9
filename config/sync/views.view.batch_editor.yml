@@ -251,8 +251,8 @@ display:
       pager:
         type: full
         options:
-          items_per_page: 100
           pagination_heading_level: h4
+          items_per_page: 100
       exposed_form:
         type: basic
       access:
@@ -419,6 +419,7 @@ display:
           summary: ''
           empty_table: false
           caption: ''
+          class: ''
           row_class_special: 1
       row:
         type: fields

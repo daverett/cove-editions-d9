@@ -1,0 +1,22 @@
+uuid: aaa0dba5-b266-4804-b8f8-5f5584817957
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.galler_exhibit
+id: node.galler_exhibit.promote
+field_name: promote
+entity_type: node
+bundle: galler_exhibit
+label: 'Promoted to front page'
+description: ''
+required: false
+translatable: true
+default_value:
+  -
+    value: 1
+default_value_callback: ''
+settings:
+  on_label: 'On'
+  off_label: 'Off'
+field_type: boolean
