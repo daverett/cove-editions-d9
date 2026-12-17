@@ -1,0 +1,15 @@
+uuid: 1c08621d-95a4-4544-967f-5035f40df022
+langcode: en
+status: true
+dependencies: {  }
+name: cove_inline_1200
+label: 'Inline image, 1200 wide'
+effects:
+  b7905a71-7c17-4ab8-8d2b-2ce219e03877:
+    uuid: b7905a71-7c17-4ab8-8d2b-2ce219e03877
+    id: image_scale
+    weight: 1
+    data:
+      width: 1200
+      height: null
+      upscale: false
