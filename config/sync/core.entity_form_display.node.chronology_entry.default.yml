@@ -24,7 +24,6 @@ dependencies:
     - entity_browser
     - field_group
     - image
-    - og
     - path
     - text
 third_party_settings:
@@ -136,7 +135,7 @@ content:
     settings: {  }
     third_party_settings: {  }
   og_audience:
-    type: og_complex
+    type: entity_reference_autocomplete
     weight: 18
     region: content
     settings:

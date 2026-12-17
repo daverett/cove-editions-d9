@@ -197,7 +197,8 @@ Assumes this is in the DOM:
 	}
 	AnnotationPanel.prototype.sortFiltersIn = function(divID){
 		var tags = jQuery(divID).children(".filterOption");
-		var sortedTags = tags.sort(function(a,b){
+		// jQuery 4 objects have no sort(): sort the plain array of elements.
+		var sortedTags = tags.get().sort(function(a,b){
 			return jQuery(a).text().toLowerCase().localeCompare(jQuery(b).text().toLowerCase());
 		});
 		jQuery(divID).html(sortedTags);

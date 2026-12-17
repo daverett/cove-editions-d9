@@ -8,6 +8,7 @@ dependencies:
     - entity_browser.browser.associated_places
     - filter.format.filtered_html
     - filter.format.full_html
+    - filter.format.webform_default
     - media.type.audio
     - media.type.document
     - media.type.image
@@ -155,6 +156,7 @@ permissions:
   - 'use advanced search'
   - 'use text format filtered_html'
   - 'use text format full_html'
+  - 'use text format webform_default'
   - 'view any unpublished editions_index_page content'
   - 'view body'
   - 'view cove_category'
