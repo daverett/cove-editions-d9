@@ -6,6 +6,8 @@ id: weekly_public_files
 label: 'Weekly public files'
 enabled: true
 keep: 2
+encrypt: false
+encrypt_password: ''
 period: 604800
 cron: null
 source_id: public_files

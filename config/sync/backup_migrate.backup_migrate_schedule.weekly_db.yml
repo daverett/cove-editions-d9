@@ -6,6 +6,8 @@ id: weekly_db
 label: 'Weekly db'
 enabled: true
 keep: 5
+encrypt: false
+encrypt_password: ''
 period: 604800
 cron: null
 source_id: default_db

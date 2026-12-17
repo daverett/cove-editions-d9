@@ -65,3 +65,8 @@ input[type="submit"]:focus {
     white-space: nowrap;
     border: 0;
 }
+
+/* dxpr_theme 6.0.9 raised the specificity of its .row > * margin, which overrode the 20px section margin from the theme settings. */
+.html .main-container section {
+    margin-bottom: 20px;
+}

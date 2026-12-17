@@ -1,7 +1,10 @@
 uuid: 251748c1-1909-4456-b80f-31815db15022
 langcode: en
 status: true
-dependencies: {  }
+dependencies:
+  enforced:
+    module:
+      - ckeditor_media_resize
 _core:
   default_config_hash: lXEY4SfZdaLg0dl9eWH01v-xPJLoApYOqT-vEBR2eCo
 name: cke_media_resize_xl
