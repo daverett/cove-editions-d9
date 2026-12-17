@@ -8,8 +8,8 @@ dependencies:
     - core.entity_view_mode.media.cke_media_resize_small
   module:
     - ckeditor_media_resize
+    - cove_custom
     - editor
-    - image_resize_filter
     - media
 _core:
   default_config_hash: WNeK5FbcY8pXgEpbD_KgRzlF1-5PL3BJXwqaBctPTqw
@@ -17,6 +17,12 @@ name: 'Full HTML'
 format: full_html
 weight: -10
 filters:
+  cove_inline_image_derivative:
+    id: cove_inline_image_derivative
+    provider: cove_custom
+    status: true
+    weight: -38
+    settings: {  }
   editor_file_reference:
     id: editor_file_reference
     provider: editor
@@ -71,24 +77,9 @@ filters:
   filter_image_lazy_load:
     id: filter_image_lazy_load
     provider: filter
-    status: false
+    status: true
     weight: -39
     settings: {  }
-  filter_image_link_to_source:
-    id: filter_image_link_to_source
-    provider: image_resize_filter
-    status: true
-    weight: 0
-    settings: {  }
-  filter_image_resize:
-    id: filter_image_resize
-    provider: image_resize_filter
-    status: true
-    weight: 0
-    settings:
-      image_locations:
-        local: true
-        remote: false
   filter_resize_media:
     id: filter_resize_media
     provider: ckeditor_media_resize

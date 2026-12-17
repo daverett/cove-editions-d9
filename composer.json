@@ -146,7 +146,8 @@
         "drupal/reroute_email": "^2.2",
         "doctrine/annotations": "^1.14",
         "drupal/externalauth": "^2.0",
-        "drupal/paragraphs": "^1.18"
+        "drupal/paragraphs": "^1.18",
+        "drush/drush": "^13.8"
     },
     "require-dev": {
         "drupal/core-dev": "^10"
@@ -222,7 +223,7 @@
         "preferred-install": "dist",
         "sort-packages": false,
         "platform": {
-            "php": "8.2.0"
+            "php": "8.3.14"
         },
         "allow-plugins": {
             "composer/installers": true,

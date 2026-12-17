@@ -1,19 +1,21 @@
 #!/usr/bin/env bash
 #
-# We don't want to run drush commands if drupal isn't installed.
-# Similarly, we don't want to attempt to run config-import if there aren't any config files to import
-# @todo expand further to pass --uri for all sites, with an eye towards multisite
+# Upsun deploy hook. Same sequence as the manual prod deploy.
+# drush deploy = updatedb, config:import, cache:rebuild, deploy:hook; it stops at the first error.
 #
+set -euo pipefail
 
-
-if [ -n "$(drush status --field=bootstrap)" ]; then
-  drush -y cache-rebuild
-  drush -y updatedb
-  if [ -n "$(ls $(drush php:eval "echo realpath(Drupal\Core\Site\Settings::get('config_sync_directory'));")/*.yml 2>/dev/null)" ]; then
-    drush -y config-import
-  else
-    echo "No config to import. Skipping."
-  fi
-else
+# Checked with SQL, not drush status: right after a contrib upgrade the cached
+# container can point to removed classes, and a full bootstrap fails.
+# On its own line so set -e stops the deploy if the database does not answer.
+tables="$(drush sql:query "SHOW TABLES LIKE 'key_value'")"
+if [[ "$tables" != *key_value* ]]; then
   echo "Drupal not installed. Skipping standard Drupal deploy steps"
+  exit 0
 fi
+
+# Drop the cached container so drush builds one that matches the new code
+# (removed classes after contrib upgrades). Not drush cache:rebuild: on a core
+# major upgrade it rebuilds the router before updatedb adds the new columns.
+drush sql:query "TRUNCATE TABLE cache_container"
+drush -y deploy

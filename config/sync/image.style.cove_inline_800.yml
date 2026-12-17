@@ -1,0 +1,15 @@
+uuid: 0aa2d684-cb42-49a8-b109-ca0140ded95e
+langcode: en
+status: true
+dependencies: {  }
+name: cove_inline_800
+label: 'Inline image, 800 wide'
+effects:
+  8c1deb6c-3eab-444c-94b1-80143f31cba5:
+    uuid: 8c1deb6c-3eab-444c-94b1-80143f31cba5
+    id: image_scale
+    weight: 1
+    data:
+      width: 800
+      height: null
+      upscale: false

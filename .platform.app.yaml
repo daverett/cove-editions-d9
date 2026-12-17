@@ -171,10 +171,8 @@ hooks:
         # Make Composer-installed binaries (drush, etc.) findable.
         export PATH="/app/vendor/bin:$PATH"
         php ./drush/platformsh_generate_drush_yml.php
-        # if drupal is installed, will call the following drush commands:
-        #   - `cache-rebuild`
-        #   - `updatedb`
-        #   - and if config files are present, `config-import`
+        # If Drupal is installed: clear the cached container, then drush deploy
+        # (updatedb, config:import, cache:rebuild, deploy:hook).
         cd web
         bash $PLATFORM_APP_DIR/drush/platformsh_deploy_drupal.sh
 
